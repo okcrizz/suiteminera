@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Portal Minero</title>
+<meta name="claude:search" content="Portal con las aplicaciones mineras del autor: videos de uso en terreno, biblioteca técnica de apuntes y un juego de conducción subterránea. Se navega con un menú superior y secciones de scroll. Estilo oscuro y cobre, parecido a una página de producto.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -361,6 +362,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     <ul>
       <li><a href="#mineria">Ciclo minero</a></li>
       <li class="keep"><a href="#en-uso">En uso</a></li>
+      <li class="keep"><a href="#juego">Juego</a></li>
       <li class="keep"><a href="#biblioteca">Biblioteca</a></li>
       <li><a href="frentes/index.html">Diseñador de Frentes</a></li>
       <li><a href="tronapp/index.html">Tronapp</a></li>
@@ -610,6 +612,83 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
               <li>Activa la alarma de ingreso a la hora que quieras y revisa si el teléfono permite alarmas exactas, notificaciones y batería sin restricciones.</li>
             </ul>
             <div class="tags"><span class="tag">4×3</span><span class="tag">7×7</span><span class="tag">10×10</span><span class="tag">14×14</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="juego" class="game" aria-labelledby="juego-t">
+    <style>
+      .game { background: var(--tile-dark); color: var(--on-dark); padding-block: 96px; margin-top: 32px; overflow: clip; scroll-margin-top: 56px; }
+      .game .gwrap { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+      .game .ghero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+      .game .gcat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin: 0 0 10px; }
+      .game h2 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+      .game .glede { color: var(--on-dark-muted); font-size: clamp(18px, 2vw, 21px); line-height: 1.35; margin: 16px 0 0; max-width: 36ch; letter-spacing: -.015em; text-wrap: balance; }
+      .game .gcta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+      .game .gbtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 980px; background: var(--amber); color: #1d1c1a; font-weight: 600; font-size: 17px; transition: filter .2s; }
+      .game .gbtn:hover, .game .gbtn:focus-visible { filter: brightness(1.1); }
+      .game .gnote { color: var(--on-dark-muted); font-size: 13px; }
+      .game .shot { margin: 0; border-radius: 22px; overflow: hidden; background: #0a0a09; border: 1px solid #3a3733; box-shadow: 0 40px 80px -28px rgba(0,0,0,.7); }
+      .game .shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+      .game .gfacts { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; max-width: 46ch; }
+      .game .gfacts li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.4; }
+      .game .gfacts li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--amber); }
+      .game .gtiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 72px; }
+      .game .gtile { background: #151413; border: 1px solid #2f2c28; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+      .game .gtile img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+      .game .gtile div { padding: 18px 20px 22px; }
+      .game .gtile h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
+      .game .gtile p { margin: 0; color: var(--on-dark-muted); font-size: 15px; line-height: 1.45; }
+      @media (max-width: 860px) {
+        .game { padding-block: 64px; }
+        .game .ghero { grid-template-columns: minmax(0, 1fr); }
+        .game .gtiles { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+      }
+    </style>
+    <div class="gwrap">
+      <div class="ghero">
+        <div>
+          <p class="gcat">Juego minero</p>
+          <h2 id="juego-t">&iquest;Quieres sentirte como un minero?</h2>
+          <p class="glede">Maneja una camioneta de escolta por una mina subterr&aacute;nea y cumple las reglas de la galer&iacute;a, como en terreno.</p>
+          <ul class="gfacts">
+            <li>10 niveles, desde la galer&iacute;a principal hasta una mina profunda con rampas, convoy y frentes de trabajo.</li>
+            <li>Respeta la velocidad m&aacute;xima, detente en la l&iacute;nea de PARE y cede el paso al LHD y al personal a pie.</li>
+            <li>Parte con 100 puntos: ganas al avanzar y cumplir tareas, y pierdes por cada infracci&oacute;n o roce con las paredes.</li>
+            <li>Funciona en el celular, con botones en pantalla, y en el computador con flechas o WASD.</li>
+          </ul>
+          <div class="gcta">
+            <a class="gbtn" href="https://okcrizz.github.io/juegomina/">Jugar ahora</a>
+            <span class="gnote">Se abre el juego en su propia p&aacute;gina. Mejor en horizontal.</span>
+          </div>
+        </div>
+        <figure class="shot">
+          <img src="media/juego-galeria.jpg" width="800" height="600" alt="Captura del juego: la camioneta de escolta avanza por una galer&iacute;a subterr&aacute;nea con l&iacute;mite de 30 km/h" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="gtiles">
+        <article class="gtile">
+          <img src="media/juego-menu.jpg" width="800" height="600" alt="Pantalla de inicio del nivel 1, Escolta Subterr&aacute;nea, con las reglas de la misi&oacute;n y el mapa del nivel" loading="lazy">
+          <div>
+            <h3>Cada nivel, una misi&oacute;n</h3>
+            <p>Antes de partir lees las reglas del nivel y ves el mapa de la mina, con la salida y la meta.</p>
+          </div>
+        </article>
+        <article class="gtile">
+          <img src="media/juego-personal.jpg" width="800" height="600" alt="Captura del nivel 6: aviso de personal a pie adelante, con el l&iacute;mite bajando a 20 km/h" loading="lazy">
+          <div>
+            <h3>Atento al personal a pie</h3>
+            <p>El objetivo cambia a medida que avanzas: reduce, cede el paso y no te salgas de la ruta.</p>
+          </div>
+        </article>
+        <article class="gtile">
+          <img src="media/juego-mina-profunda.jpg" width="800" height="600" alt="Descripci&oacute;n del nivel 6, Mina Profunda, con convoy, cenefas, conos y c&aacute;maras de velocidad" loading="lazy">
+          <div>
+            <h3>Mina Profunda</h3>
+            <p>Convoy en la galer&iacute;a media, cenefas, conos en las estocadas y c&aacute;maras de velocidad que vigilan tu paso.</p>
           </div>
         </article>
       </div>
