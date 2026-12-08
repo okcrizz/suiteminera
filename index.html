@@ -741,7 +741,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     var $ = function (id) { return document.getElementById(id); };
     var up = $('up'), drop = $('drop'), file = $('file'), staged = $('staged'), topicIn = $('up-topic'), topicList = $('topics'),
         go = $('up-go'), msg = $('up-msg'), q = $('lib-q'), chips = $('lib-chips'), grid = $('lib-grid'), count = $('lib-count');
-    var S = { docs: [], topic: 'all', q: '', shown: PAGE, staged: [], db: null, assets: null, loaded: false, error: '', busy: false, merge: true };
+    var S = { docs: [], topic: 'all', q: '', shown: PAGE, staged: [], db: null, assets: null, loaded: false, error: '', busy: false, merge: true, stat: false };
     var mergeBox = $('merge'), mergeOn = $('merge-on'), mergeN = $('merge-n'), mergeTitle = $('merge-title'), topicSel = $('lib-topic');
 
     function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -749,6 +749,8 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     function fmt(b) { if (b < 1024) return b + ' B'; if (b < 1048576) return Math.round(b / 1024) + ' KB'; return (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
     function fdate(ms) { try { return new Date(ms).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
     function kind(ct) { ct = ct || ''; if (ct === 'application/pdf') return 'pdf'; if (ct.indexOf('image/') === 0) return 'img'; if (ct.indexOf('video/') === 0) return 'video'; return 'txt'; }
+    /* En el sitio estático (GitHub Pages) los archivos están en library/; dentro de Claude, en /_blob/ */
+    function B(p) { return S.stat ? encodeURI(p || '') : '/_blob/' + p; }
     var tick = false;
     function setStat(id, v) { var e = $(id); if (!e) return; e.dataset.to = v; if (window.__count) window.__count(e); }
     function relayout() { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; window.dispatchEvent(new Event('resize')); }); }
@@ -820,14 +822,14 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     }
 
     function card(d) {
-      var a = h('article', 'doc'), href = '/_blob/' + d.asset, k = kind(d.contentType);
+      var a = h('article', 'doc'), href = B(d.asset), k = kind(d.contentType);
       var th = h('a', 'thumb');
       th.href = href; th.target = '_blank'; th.rel = 'noopener';
       th.setAttribute('aria-label', 'Abrir ' + (d.title || 'archivo'));
       if (k === 'img') { var im = h('img'); im.loading = 'lazy'; im.alt = ''; im.src = href; th.appendChild(im); }
       else if (k === 'video') { var v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.src = href + '#t=0.5'; th.appendChild(v); }
       else if (k === 'pdf' && d.cover) {
-        var cvr = h('img'); cvr.loading = 'lazy'; cvr.alt = ''; cvr.src = '/_blob/' + d.cover; th.appendChild(cvr);
+        var cvr = h('img'); cvr.loading = 'lazy'; cvr.alt = ''; cvr.src = B(d.cover); th.appendChild(cvr);
         th.appendChild(h('span', 'badge', 'PDF' + (d.pages ? ' · ' + d.pages + (d.pages === 1 ? ' pág.' : ' págs.') : '')));
       }
       else th.appendChild(h('span', 'kind', k === 'pdf' ? 'PDF' : 'TXT'));
@@ -908,7 +910,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     function showTip(d, el) {
       if (!tip) { tip = h('div', 'tip'); tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
       tip.textContent = '';
-      var cov = h('div', 'cov'), pic = d.cover ? '/_blob/' + d.cover : (kind(d.contentType) === 'img' ? '/_blob/' + d.asset : '');
+      var cov = h('div', 'cov'), pic = d.cover ? B(d.cover) : (kind(d.contentType) === 'img' ? B(d.asset) : '');
       cov.style.setProperty('--bk', colorOf(d));
       if (pic) { var im = h('img'); im.alt = ''; im.src = pic; cov.appendChild(im); }
       else cov.appendChild(h('b', '', d.title || d.name || 'Sin título'));
@@ -932,7 +934,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 
     function bookEl(d, s, flat) {
       var wrap = h('div', 'bk' + (flat ? ' flat' : '')), a = h('a', 'book v' + s.v);
-      a.href = '/_blob/' + d.asset; a.target = '_blank'; a.rel = 'noopener';
+      a.href = B(d.asset); a.target = '_blank'; a.rel = 'noopener';
       a.style.setProperty('--bk', colorOf(d));
       a.style.setProperty('--br', s.br);
       a.style.setProperty('--sx', (10 + (s.n >>> 3) % 80) + '%');
@@ -1137,15 +1139,27 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     render();
     refreshTopics();
 
+    /* Sin el entorno de Claude (por ejemplo en GitHub Pages) la biblioteca se lee de library/library.json */
+    function loadStatic() {
+      S.stat = true; S.db = {};
+      fetch('library/library.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (list) {
+          S.docs = list.map(function (d) { d.createdAt = Date.parse(d.date + 'T12:00:00') || 0; d.contentType = d.type; d.asset = d.file; return d; })
+            .sort(function (a, b) { return b.createdAt - a.createdAt; });
+          S.loaded = true; S.error = ''; refreshTopics(); render();
+        })
+        .catch(function () { S.error = 'Abre el sitio desde su dirección web y recarga la página.'; render(); });
+    }
     (async function init() {
       var c = window.claude;
-      if (!c || !c.use) { render(); return; }
+      if (!c || !c.use) { loadStatic(); return; }
       var user = null, canEdit = false;
       try { user = await c.use('user'); S.db = await c.use('db'); } catch (e) {}
       try { canEdit = user ? await user.canEdit() : false; } catch (e) {}
       if (canEdit) { try { S.assets = await c.use('assets'); } catch (e) {} }
       up.hidden = !(S.assets && S.db);
-      if (!S.db) { render(); return; }
+      if (!S.db) { loadStatic(); return; }
       S.db.collection('library').orderBy('createdAt', 'desc').limit(500).onSnapshot(function (snap) {
         S.docs = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
         S.loaded = true; S.error = '';
