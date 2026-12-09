@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3864">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Valor de Bloques y Pit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Bloques y Pit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--navy:#1F3864;--navy2:#2c4a85;--yel:#FFF2CC;--bg:#EEF1F6;--card:#fff;--ink:#1b1f2a;--mut:#6b7385;--line:#d9deea;--ok:#1E8449;--bad:#C00000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;overscroll-behavior:none}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px}
+header h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.2px;display:flex;justify-content:space-between;align-items:center}
+header h1 small{font-weight:500;opacity:.75;font-size:11px}
+.kpis{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin-top:8px}
+.kpi{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 9px;min-width:0}
+.kpi span{display:block;font-size:10px;opacity:.8;text-transform:uppercase;letter-spacing:.4px}
+.kpi b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:12px 12px calc(86px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font-size:10.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--navy);font-weight:700}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.card h2{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy)}
+.card h2.nav{background:var(--navy);color:#fff;margin:-12px -12px 10px;padding:8px 12px;border-radius:14px 14px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #f0f2f7}
+.row:last-child{border-bottom:0}
+.row label{flex:1;font-size:13.5px;line-height:1.2}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl input,.ctl select,.sheet input,.sheet textarea{font:inherit;font-size:16px;border:1.5px solid #e2c766;background:var(--yel);color:#0000cc;border-radius:8px;padding:7px 8px;width:104px;text-align:right}
+.ctl select{width:auto;text-align:left;padding:7px 4px;max-width:128px}
+.ctl select.wide{width:150px}
+.ctl input.miss{border-color:var(--bad);background:#fde8e8}
+.ctl input:focus,.ctl select:focus,.sheet input:focus,.sheet textarea:focus{outline:2px solid var(--navy2);outline-offset:1px}
+.u{font-size:12px;color:var(--mut);min-width:44px}
+.ro{width:104px;text-align:right;font-weight:600;padding:7px 8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;background:var(--navy);color:#fff}
+.btn.sec{background:#e4e9f4;color:var(--navy)}
+.btn.warn{background:#fde8e8;color:var(--bad)}
+.btn.sm{padding:7px 11px;font-size:13px}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.chip.ok{background:#e0f3e8;color:var(--ok)}.chip.no{background:#fde8e8;color:var(--bad)}
+.note{font-size:12px;color:var(--mut);line-height:1.35}
+.eq{background:#eef3ff;border:1px solid #cfdcf7;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.eq b{font-size:17px;color:var(--navy);display:block;word-break:break-word}
+.eq span{font-size:12px;color:var(--mut)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big div{background:#f3f6fc;border-radius:10px;padding:8px 10px}
+.big span{display:block;font-size:11px;color:var(--mut)}.big b{font-size:17px;color:var(--navy)}
+.calc .row .v{font-weight:700;text-align:right;white-space:nowrap}
+.calc .row .v i{font-style:normal;font-weight:500;color:var(--mut);font-size:11.5px;margin-left:4px}
+.calc .row .n{display:block;font-size:11px;color:var(--mut)}
+.seg{display:flex;background:#e4e9f4;border-radius:11px;padding:3px;gap:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--navy)}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.scroll{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px;max-height:70vh}
+table.mx{border-collapse:separate;border-spacing:0;font-size:12px}
+table.mx th{position:sticky;background:#D9E1F2;color:var(--navy);font-weight:700;padding:0;min-width:34px;height:30px;text-align:center;z-index:2}
+table.mx thead th{top:0}
+table.mx tbody th{left:0;z-index:3}
+table.mx thead th.corner{left:0;z-index:4}
+table.mx td{padding:0;border-right:1px solid #fff;border-bottom:1px solid #fff}
+table.mx td button,table.mx td div{display:flex;align-items:center;justify-content:center;width:44px;height:36px;border:0;border-radius:0;font:inherit;font-size:12px;background:none;color:inherit;margin:0;padding:0}
+td.air{background:#BDD7EE}td.neg{background:#F4B6B0}td.g0{background:#FFF2CC}td.g1{background:#D5F5E3}td.g2{background:#A9DFBF}td.g3{background:#58B87A}td.g4{background:#1E8449;color:#fff;font-weight:700}
+td.out{background:#EAECEE;color:#a6a6a6}td.empty{background:#fafbfd}
+td.ovr button{outline:2px solid #7030A0;outline-offset:-2px;font-style:italic;font-weight:700;color:#5b2380}
+td.ia{background:#BDD7EE}td.ie{background:#D7CCC8}td.il{background:#F8CBAD}td.in{background:#C6E0B4}td.iz{background:var(--yel);outline:1px dashed #d7b84a;outline-offset:-2px}td.ib{background:#f4b6b0;color:var(--bad);font-weight:700}
+tr.dr td{background:#f3f6fc;font-weight:700;color:var(--navy)}
+tr.dr td div{height:28px}
+tr.dr td button{height:26px;font-size:16px;font-weight:700;color:var(--navy);background:#e4e9f4}
+tr.dr th{background:#eef1f8;height:26px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px}
+.legend span{padding:2px 7px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.stp{display:flex;align-items:center;gap:8px}
+.stp button{width:34px;height:34px;border-radius:9px;border:0;background:#e4e9f4;color:var(--navy);font-size:20px;font-weight:700}
+.stp b{min-width:24px;text-align:center;font-size:16px}
+.bar{height:22px;border-radius:6px;background:#e4e9f4;position:relative;overflow:hidden;margin:3px 0 8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--navy2);border-radius:6px}
+.bar em{position:relative;font-style:normal;font-size:12px;font-weight:700;color:#fff;padding-left:8px;line-height:22px;mix-blend-mode:normal;text-shadow:0 0 3px rgba(0,0,0,.5)}
+.filters{display:flex;gap:6px;overflow:auto;margin-bottom:8px;padding-bottom:2px}
+.filters button{border:0;border-radius:99px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:600;background:#e4e9f4;color:var(--navy);white-space:nowrap}
+.filters button.on{background:var(--navy);color:#fff}
+table.ls{width:100%;border-collapse:collapse;font-size:13px}
+table.ls th{position:sticky;top:0;background:var(--navy);color:#fff;font-size:11px;padding:7px 4px;text-transform:uppercase}
+table.ls td{padding:8px 4px;border-bottom:1px solid #eef0f6;text-align:center}
+table.ls tr{cursor:pointer}
+table.ls td.val{font-weight:700;border-radius:6px}
+table.ls td.val.air{background:#BDD7EE}table.ls td.val.neg{background:#F4B6B0}table.ls td.val.g1{background:#D5F5E3}table.ls td.val.g2{background:#A9DFBF}table.ls td.val.g3{background:#58B87A}table.ls td.val.g4{background:#1E8449;color:#fff}table.ls td.val.out{background:#EAECEE;color:#a6a6a6}
+.pit-y{color:var(--ok);font-weight:700}.pit-n{color:#aaa}
+.ver td{padding:5px 4px;font-size:12.5px}.ver .okc{color:var(--ok);font-weight:700}.ver .dif{color:var(--bad);font-weight:700}
+#back{position:fixed;inset:0;background:rgba(10,20,40,.45);z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .22s ease;max-height:88vh;overflow:auto;max-width:760px;margin:0 auto}
+.sheet.open{transform:none}
+.sheet h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.sheet .kv{display:flex;justify-content:space-between;padding:4px 0;font-size:13.5px;border-bottom:1px solid #f0f2f7}
+.sheet .kv b{color:var(--navy)}
+.sheet input{width:100%;text-align:center;font-size:22px;padding:10px;margin:10px 0 8px}
+.sheet textarea{width:100%;height:150px;text-align:left;font-size:14px;font-family:ui-monospace,Menlo,monospace;color:#222;background:#fff;border-color:#c9d1e6}
+.quick{display:flex;gap:8px;margin-bottom:8px}.quick .btn{flex:1;font-size:17px}
+.navr{display:flex;gap:8px}.navr .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:99px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.on{opacity:.95}
+@media (min-width:700px){.big{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Valor de Bloques y Pit</span><small id="hmeth"></small></h1>
+  <div class="kpis">
+    <div class="kpi"><span>Beneficio neto</span><b id="k1">—</b></div>
+    <div class="kpi"><span>BN en US$</span><b id="k2">—</b></div>
+    <div class="kpi"><span>Ley de corte</span><b id="k3">—</b></div>
+  </div>
+</header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div id="back"></div>
+<div class="sheet" id="sheet"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ======================= utilidades ======================= */
+const $ = s => document.querySelector(s);
+const KEY = 'valorBloquesPit.v1';
+const MAXR = 10, MAXC = 15;
+const MODES = ['Clase', 'Óptimo 45°', 'Manual'];
+const MODE_DESC = ['Cono desde el fondo, como en las soluciones de clase', 'Máximo beneficio con paredes a 45°', 'Tú defines la profundidad de cada columna'];
+
+function num(s) { if (s === null || s === undefined) return NaN; s = String(s).trim().replace(',', '.'); if (s === '') return NaN; const v = Number(s); return isFinite(v) ? v : NaN; }
+function rnd(x, d) { const f = Math.pow(10, d); return Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9) / f; }
+function fmt(x, d) {
+  if (d === undefined) d = 2;
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  const z = Math.abs(x).toFixed(d);
+  let [i, f] = z.split('.');
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const neg = x < 0 && parseFloat(z) !== 0;
+  return (neg ? '−' : '') + i + (f ? ',' + f : '');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200); }
+function parseCell(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (s === '') return { k: 'empty' };
+  if (/^a$/i.test(s)) return { k: 'A' };
+  if (/^e$/i.test(s)) return { k: 'E' };
+  const v = num(s); if (isFinite(v)) return { k: 'num', v };
+  return { k: 'bad' };
+}
+function normCell(raw) { const p = parseCell(raw); if (p.k === 'A') return 'A'; if (p.k === 'E') return 'E'; if (p.k === 'num') return String(p.v); if (p.k === 'empty') return ''; return null; }
+function showCell(s) { return String(s).replace('.', ','); }
+
+/* ======================= ejemplos ======================= */
+const EX = {
+  c5: {
+    name: 'Clase 5',
+    inp: { L: '20', A: '20', H: '20', pmin: '80', lcab: '2', rp: '90', rm: '95', dmin: '2.5', dest: '2', cmin: '1.3', cest: '0.9', cpl: '6.4', cref: '120', ccom: '4', ccomU: 'MUS$/año', gya: '3', gyaU: 'MUS$/año', pcu: '2.8', pcuU: 'US$/lb', lbt: '2205', cap: '3.5', rem: '1.5', scale: '10000', round: 'cls' },
+    mat: [['A', 'E', .98, 'A', 'A', .15, .61, 'A'], ['E', .85, .37, 1.46, 'A', .85, 1.46, 1.22], ['E', .16, 'E', .85, .12, 1.46, .98, .85], ['E', 'E', .73, .24, .24, .49, .73, .49], ['E', 'E', .24, .24, .98, .24, 'E', 'E']],
+    refM: [[0, -1.44, 66.30, 0, 0, -1.44, 35.99, 0], [-1.44, 55.65, 16.33, 105.6, 0, 55.65, 105.6, 85.95], [-1.44, -1.44, -1.44, 55.65, -1.44, 105.6, 66.30, 55.65], [-1.44, -1.44, 45.82, 5.69, 5.69, 26.16, 45.82, 26.16], [-1.44, -1.44, 5.69, 5.69, 66.30, 5.69, -1.44, -1.44]],
+    ref: { Tmin: [16000, 2], Test: [3200, 2], Ttot: [19200, 2], gya: [.86, 2], cmina: [2.16, 2], fino: [.06, 2], ccom: [66.67, 2], cv: [186.67, 2], P: [6174, 2], a: [81906674.4, 2], bLC: [136960, 2], LCpct: [.17, 2], b2: [139840, 2], aS: [8190.7, 1], bS: [13.98, 2], VBe: [-14400, 2], VBeS: [-1.44, 2], BN: [1011.3, 1], BNus: [10113000, -3] },
+    note: 'Todo coincide con la diapositiva salvo el beneficio neto: 1.011,1 contra 1.011,3 (0,02 %). La diferencia viene de la diapositiva: su matriz tiene celdas que se desvían ±0,01 de su propia fórmula (p. ej. 66,30 donde 8.190,7·0,0098 − 13,98 da 66,29) y esos centésimos se acumulan en la suma.'
+  },
+  c6: {
+    name: 'Clase 6',
+    inp: { L: '15', A: '15', H: '15', pmin: '75', lcab: '1.8', rp: '88', rm: '90', dmin: '2.5', dest: '1.9', cmin: '2.1', cest: '1.4', cpl: '7.6', cref: '160', ccom: '94', ccomU: 'US$/t', gya: '1.2', gyaU: 'US$/t', pcu: '6615', pcuU: 'US$/t', lbt: '2205', cap: '3.8', rem: '', scale: '10000', round: 'cls' },
+    mat: [['A', 'E', 'A', 'A', 'E', 'A', 'E', 'A', 'A'], ['E', .19, 'E', .25, .21, 'E', .15, 'E', 'E'], [.83, .52, .18, .54, .20, .84, 'A', 1.31, .92], ['E', .38, .88, .78, 1.23, .65, .96, .96, 1.27], ['E', .16, 'A', .54, 1.41, 1.22, .93, .20, 'E']],
+    refM: [[0, -.9, 0, 0, -.9, 0, -.9, 0, 0], [-.9, -.9, -.9, .85, -.9, -.9, -.9, -.9, -.9], [19.34, 9.46, -.9, 10.10, -.9, 19.66, 0, 34.64, 22.21], [-.9, 4.99, 20.93, 17.75, 32.09, 13.60, 23.48, 23.49, 33.37], [-.9, -.9, 0, 10.10, 37.83, 31.77, 22.53, -.9, -.9]],
+    ref: { Tmin: [6328.13, 2], Test: [1603.13, 2], Ttot: [7931.26, 2], gya: [1.2, 2], cmina: [3.3, 2], fino: [.05, 2], ccom: [94, 2], cv: [254, 2], P: [6615, 2], a: [31880562.06, 2], bLC: [68976.62, 2], LCpct: [.22, 2], b2: [71221, 2], aS: [3188.06, 2], bS: [7.12, 2], VBe: [-8977.5, 2], VBeS: [-.9, 2], BN: [318.79, 2], BNus: [3187900, -2] },
+    note: 'Coincide con la diapositiva en todos los valores intermedios y en el beneficio neto (318,79 = US$ 3.187.900). Las celdas individuales difieren hasta ±0,01 porque la matriz de la diapositiva tiene redondeos propios (p. ej. muestra 23,48 y 23,49 para dos bloques de igual ley 0,96).'
+  }
+};
+
+/* ======================= estado ======================= */
+function blankMat() { return Array.from({ length: MAXR }, () => Array(MAXC).fill('')); }
+function defaultState() {
+  return {
+    inp: { L: '', A: '', H: '', pmin: '', lcab: '', rp: '', rm: '', dmin: '', dest: '', cmin: '', cest: '', cpl: '', cref: '', ccom: '', ccomU: 'US$/t', gya: '', gyaU: 'US$/t', pcu: '', pcuU: 'US$/lb', lbt: '2205', cap: '', rem: '', scale: '10000', round: 'cls' },
+    rows: 5, cols: 8, mat: blankMat(), ovr: {}, mode: 0, dman: Array(MAXC).fill(0), ex: null, tab: 'datos', filt: 'all'
+  };
+}
+let st = defaultState();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY); if (!raw) return;
+    const o = JSON.parse(raw); const d = defaultState();
+    st = Object.assign(d, o); st.inp = Object.assign(d.inp, o.inp || {});
+    if (!Array.isArray(st.mat) || st.mat.length !== MAXR) st.mat = blankMat();
+    if (!Array.isArray(st.dman) || st.dman.length !== MAXC) st.dman = Array(MAXC).fill(0);
+  } catch (e) { st = defaultState(); }
+}
+function loadExample(id) {
+  const e = EX[id]; st.inp = Object.assign({}, e.inp); st.mat = blankMat();
+  e.mat.forEach((r, i) => r.forEach((v, j) => st.mat[i][j] = String(v)));
+  st.rows = e.mat.length; st.cols = e.mat[0].length; st.ovr = {}; st.mode = 0; st.dman = Array(MAXC).fill(0); st.ex = id;
+  save(); render(); toast('Ejemplo ' + e.name + ' cargado');
+}
+
+/* ======================= modelo de cálculo ======================= */
+const REQ = ['L', 'A', 'H', 'pmin', 'lcab', 'rp', 'rm', 'dmin', 'dest', 'cmin', 'cest', 'cpl', 'cref', 'ccom', 'gya', 'pcu', 'lbt', 'cap', 'scale'];
+function compute(s) {
+  const I = s.inp, cls = I.round === 'cls', n = k => num(I[k]);
+  const out = { missing: REQ.filter(k => !isFinite(n(k))), R: s.rows, N: s.cols, p: {}, err: '' };
+  out.ok = out.missing.length === 0;
+  const p = out.p, r = x => cls ? rnd(x, 2) : x;
+  if (out.ok) {
+    p.vol = n('L') * n('A') * n('H'); p.pest = 100 - n('pmin');
+    p.Tmin = r(p.vol * n('pmin') / 100 * n('dmin')); p.Test = r(p.vol * p.pest / 100 * n('dest')); p.Ttot = p.Tmin + p.Test;
+    p.Rt = n('rp') / 100 * n('rm') / 100;
+    p.gya = r(I.gyaU === 'US$/t' ? n('gya') : n('gya') / n('cap'));
+    p.cmina = n('cmin') + p.gya;
+    p.fino = r(n('cap') * p.Rt * n('lcab') / 100);
+    p.ccom = r(I.ccomU === 'US$/t' ? n('ccom') : n('ccom') / p.fino);
+    p.cv = n('cref') + p.ccom;
+    p.P = I.pcuU === 'US$/lb' ? n('pcu') * n('lbt') : n('pcu');
+    p.a = p.Tmin * p.Rt * (p.P - p.cv); p.bLC = p.Tmin * (p.cmina + n('cpl')); p.LC = p.bLC / p.a; p.LCpct = p.LC * 100;
+    p.b2 = p.bLC + p.Test * n('cest'); p.aS = p.a / n('scale'); p.bS = p.b2 / n('scale');
+    p.VBe = -p.vol * n('dest') * n('cest'); p.VBeS = p.VBe / n('scale');
+    if (!isFinite(p.LC) || !isFinite(p.ccom)) { out.ok = false; out.err = 'Revisa los datos: hay una división por cero (capacidad, fino o escala).'; }
+    else if (p.a <= 0) { out.ok = false; out.err = 'El precio no cubre el costo de venta (a ≤ 0): no existe ley de corte.'; }
+  }
+  const R = s.rows, N = s.cols;
+  out.V = []; out.K = []; out.O = []; out.T = []; out.bad = 0;
+  for (let i = 0; i < R; i++) {
+    out.V.push([]); out.K.push([]); out.O.push([]); out.T.push([]);
+    for (let j = 0; j < N; j++) {
+      const ov = s.ovr[i + ',' + j]; const hasO = ov !== undefined && ov !== '';
+      const c = parseCell(hasO ? ov : s.mat[i][j]);
+      out.O[i].push(hasO); out.K[i].push(c.k);
+      let v = null, t = 'Sin dato';
+      if (out.ok) {
+        if (c.k === 'A') { v = 0; t = 'Aire'; }
+        else if (c.k === 'E') { v = p.VBeS; t = 'Estéril'; }
+        else if (c.k === 'num') { if (c.v / 100 >= p.LC) { v = (p.a * c.v / 100 - p.b2) / n('scale'); t = 'Mineral'; } else { v = p.VBeS; t = 'Mineral < LC'; } }
+        else if (c.k === 'bad') { t = '¿Dato?'; out.bad++; }
+      } else { t = c.k === 'empty' ? 'Sin dato' : '—'; }
+      out.V[i].push(v); out.T[i].push(t);
+    }
+  }
+  // acumulado por columna
+  const P = Array.from({ length: R + 1 }, () => Array(N).fill(0));
+  for (let j = 0; j < N; j++) for (let d = 1; d <= R; d++) P[d][j] = P[d - 1][j] + (out.V[d - 1][j] || 0);
+  out.P = P;
+  // vmax
+  let vmax = 0; out.V.forEach(row => row.forEach(v => { if (v !== null && v > vmax) vmax = v; })); out.Vmax = vmax;
+  // clase
+  const dCl = Array(N).fill(0); let Rb = 0;
+  for (let i = 0; i < R; i++) if (out.V[i].some(v => v !== null && v > 0)) Rb = i + 1;
+  if (Rb > 0) {
+    let a = -1, b = -1; out.V[Rb - 1].forEach((v, j) => { if (v !== null && v > 0) { if (a < 0) a = j; b = j; } });
+    for (let j = 0; j < N; j++) { const dist = j < a ? a - j : (j > b ? j - b : 0); dCl[j] = Math.max(0, Math.min(R, Rb - dist)); }
+  }
+  // óptimo (programación dinámica)
+  const NEG = -1e9, F = Array.from({ length: R + 1 }, () => Array(N).fill(NEG));
+  for (let d = 0; d <= R; d++) F[d][0] = P[d][0];
+  for (let j = 1; j < N; j++) for (let d = 0; d <= R; d++) {
+    let m = F[d][j - 1]; if (d > 0) m = Math.max(m, F[d - 1][j - 1]); if (d < R) m = Math.max(m, F[d + 1][j - 1]);
+    F[d][j] = P[d][j] + m;
+  }
+  const dOp = Array(N).fill(0);
+  if (N > 0) {
+    let best = NEG, bi = 0; for (let d = 0; d <= R; d++) if (F[d][N - 1] > best) { best = F[d][N - 1]; bi = d; }
+    dOp[N - 1] = bi;
+    for (let j = N - 2; j >= 0; j--) {
+      const dn = dOp[j + 1]; const vm = dn - 1 >= 0 ? F[dn - 1][j] : NEG, v0 = F[dn][j], vp = dn + 1 <= R ? F[dn + 1][j] : NEG;
+      const m = Math.max(vm, v0, vp); dOp[j] = dn + (v0 === m ? 0 : (vp === m ? 1 : -1));
+    }
+  }
+  const dMan = s.dman.slice(0, N).map(x => Math.max(0, Math.round(x) || 0));
+  out.dCl = dCl; out.dOp = dOp; out.dMan = dMan;
+  out.d = [dCl, dOp, dMan][s.mode];
+  const bnOf = d => d.reduce((acc, dj, j) => acc + P[Math.min(dj, R)][j], 0);
+  out.bnCl = bnOf(dCl); out.bnOp = bnOf(dOp); out.bnMan = bnOf(dMan);
+  out.BN = bnOf(out.d);
+  // validez manual
+  out.manOk = dMan.every((d, j) => d >= 0 && d <= R && (j === 0 || Math.abs(d - dMan[j - 1]) <= 1));
+  out.valid = s.mode === 2 ? out.manOk : true;
+  out.BNus = out.ok ? out.BN * n('scale') : null;
+  out.cnt = 0; out.cntMin = 0;
+  for (let i = 0; i < R; i++) for (let j = 0; j < N; j++) if (out.V[i][j] !== null && i < out.d[j]) { out.cnt++; if (out.T[i][j] === 'Mineral') out.cntMin++; }
+  out.nOvr = Object.keys(s.ovr).filter(k => { const [i, j] = k.split(',').map(Number); return s.ovr[k] !== '' && i < R && j < N; }).length;
+  return out;
+}
+
+/* ======================= cabecera ======================= */
+function updateHeader() {
+  const c = compute(st);
+  $('#k1').textContent = c.ok ? fmt(c.BN, 2) : '—';
+  $('#k2').textContent = c.ok ? (Math.abs(c.BNus) >= 1e6 ? 'US$ ' + fmt(c.BNus / 1e6, 2) + ' M' : 'US$ ' + fmt(c.BNus, 0)) : '—';
+  $('#k3').textContent = c.ok ? fmt(c.p.LCpct, 3) + ' %' : '—';
+  $('#hmeth').textContent = 'Pit: ' + MODES[st.mode];
+  return c;
+}
+
+/* ======================= vistas ======================= */
+const ICONS = {
+  datos: '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+  matriz: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>',
+  calculo: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+  pit: '<svg viewBox="0 0 24 24"><path d="M3 5h18M5 5l4 14h6l4-14"/></svg>',
+  bloques: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></svg>'
+};
+const TABS = [['datos', 'Datos'], ['matriz', 'Matriz'], ['calculo', 'Cálculo'], ['pit', 'Pit'], ['bloques', 'Bloques']];
+function renderNav() {
+  $('#nav').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}" class="${st.tab === k ? 'on' : ''}">${ICONS[k]}<span>${t}</span></button>`).join('');
+}
+function render() {
+  renderNav();
+  const c = updateHeader();
+  const v = { datos: viewDatos, matriz: viewMatriz, calculo: viewCalculo, pit: viewPit, bloques: viewBloques }[st.tab];
+  $('#view').innerHTML = v(c);
+  window.scrollTo(0, 0);
+}
+
+/* ---- Datos ---- */
+const FIELDS = [
+  ['Datos del bloque', [['L', 'Largo del bloque', 'm'], ['A', 'Ancho del bloque', 'm'], ['H', 'Alto del bloque', 'm'], ['pmin', '% del bloque que es mineral', '%'], ['@est', '% del bloque que es estéril', '%'], ['lcab', 'Ley de cabeza', '%'], ['rp', 'Recuperación planta', '%'], ['rm', 'Recuperación mina', '%'], ['dmin', 'Densidad mineral', 't/m³'], ['dest', 'Densidad estéril', 't/m³']]],
+  ['Costos y precio', [['cmin', 'Costo mineral', 'US$/t'], ['cest', 'Costo estéril', 'US$/t'], ['cpl', 'Costo planta', 'US$/t'], ['cref', 'Costo refino', 'US$/t'], ['ccom', 'Costo comercialización', { u: 'ccomU', o: ['MUS$/año', 'US$/t'] }], ['gya', 'Gastos generales y admin. (GYADM)', { u: 'gyaU', o: ['MUS$/año', 'US$/t'] }], ['pcu', 'Precio del cobre', { u: 'pcuU', o: ['US$/lb', 'US$/t'] }], ['lbt', 'Libras por tonelada', 'lb/t']]],
+  ['Producción y escala', [['cap', 'Capacidad mina', 'Mt/año'], ['rem', 'REM (solo informativo)', ''], ['scale', 'Escala de la matriz (÷)', ''], ['@round', 'Criterio de redondeo']]]
+];
+function viewDatos(c) {
+  let h = `<div class="card"><h2>Ejemplos y datos</h2><div class="btns">
+    <button class="btn sec" data-act="ex" data-id="c5">Ejemplo Clase 5</button>
+    <button class="btn sec" data-act="ex" data-id="c6">Ejemplo Clase 6</button>
+    <button class="btn warn" data-act="clear">Limpiar todo</button></div>
+    <p class="note" style="margin:10px 0 0">Los campos amarillos son los datos que ingresas; el resto se calcula solo. Puedes escribir con coma o con punto decimal. Todo se guarda en tu teléfono.</p></div>`;
+  FIELDS.forEach(([g, items]) => {
+    h += `<div class="card"><h2>${g}</h2>`;
+    items.forEach(([k, lab, u]) => {
+      let ctl;
+      if (k === '@est') { const pm = num(st.inp.pmin); ctl = `<div class="ctl"><div class="ro" id="estPct">${isFinite(pm) ? fmt(100 - pm, 2) : '—'}</div><span class="u">%</span></div>`; }
+      else if (k === '@round') ctl = `<div class="ctl"><select class="wide" data-k="round"><option value="cls" ${st.inp.round === 'cls' ? 'selected' : ''}>Como en clases</option><option value="exa" ${st.inp.round === 'exa' ? 'selected' : ''}>Exacto</option></select></div>`;
+      else {
+        const miss = c.missing.includes(k) ? 'miss' : '';
+        const unit = (u && typeof u === 'object') ? `<select data-k="${u.u}">${u.o.map(o => `<option ${st.inp[u.u] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<span class="u">${u || ''}</span>`;
+        ctl = `<div class="ctl"><input class="${miss}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(showCell(st.inp[k]))}">${unit}</div>`;
+      }
+      h += `<div class="row"><label>${lab}</label>${ctl}</div>`;
+    });
+    h += '</div>';
+  });
+  h += `<div class="card"><h2>Estado</h2><div class="row"><label>¿Datos completos?</label><span id="okchip" class="chip ${c.ok ? 'ok' : 'no'}">${c.ok ? 'SÍ' : 'FALTAN ' + c.missing.length}</span></div>
+    ${c.err ? `<p class="note" style="color:var(--bad)">${c.err}</p>` : ''}
+    <p class="note">'Como en clases' redondea Tmin, Test, GYADM, Fino y Ccomercialización a 2 decimales, igual que las diapositivas. 'Exacto' no redondea.</p></div>`;
+  return h;
+}
+
+/* ---- Matriz inicial ---- */
+function viewMatriz(c) {
+  let h = `<div class="card"><h2>Tamaño de la sección</h2>
+   <div class="row"><label>Filas (niveles, máx. ${MAXR})</label><div class="stp"><button data-act="rows" data-s="-1">−</button><b>${st.rows}</b><button data-act="rows" data-s="1">+</button></div></div>
+   <div class="row"><label>Columnas (máx. ${MAXC})</label><div class="stp"><button data-act="cols" data-s="-1">−</button><b>${st.cols}</b><button data-act="cols" data-s="1">+</button></div></div></div>`;
+  h += `<div class="card"><h2>Matriz inicial de bloques</h2>
+   <p class="note" style="margin:0 0 8px">Toca un bloque para escribir <b>A</b> (aire), <b>E</b> (estéril) o la <b>ley en %</b>. ${c.ok ? 'Ley de corte: <b>' + fmt(c.p.LCpct, 3) + ' %</b>: bajo ese valor el bloque cuenta como estéril (naranja).' : 'Completa los datos para ver la ley de corte.'}</p>
+   <div class="scroll"><table class="mx"><thead><tr><th class="corner">i/j</th>${Array.from({ length: st.cols }, (_, j) => `<th>${j + 1}</th>`).join('')}</tr></thead><tbody>`;
+  for (let i = 0; i < st.rows; i++) {
+    h += `<tr><th>${i + 1}</th>`;
+    for (let j = 0; j < st.cols; j++) {
+      const p = parseCell(st.mat[i][j]); let cl = 'iz', tx = '';
+      if (p.k === 'A') { cl = 'ia'; tx = 'A'; } else if (p.k === 'E') { cl = 'ie'; tx = 'E'; }
+      else if (p.k === 'num') { tx = showCell(String(p.v)); cl = (c.ok && p.v / 100 < c.p.LC) ? 'il' : 'in'; }
+      else if (p.k === 'bad') { cl = 'ib'; tx = '?'; }
+      h += `<td class="${cl}"><button data-act="cell" data-i="${i}" data-j="${j}">${esc(tx)}</button></td>`;
+    }
+    h += '</tr>';
+  }
+  h += `</tbody></table></div>
+   <div class="legend"><span class="ia" style="background:#BDD7EE">Aire</span><span style="background:#D7CCC8">Estéril</span><span style="background:#C6E0B4">Mineral</span><span style="background:#F8CBAD">Ley &lt; LC</span><span style="background:#FFF2CC">Sin dato</span></div>
+   <div class="btns" style="margin-top:12px"><button class="btn sec sm" data-act="paste">Pegar matriz</button><button class="btn warn sm" data-act="clearmat">Borrar matriz</button></div></div>`;
+  return h;
+}
+
+/* ---- Cálculo ---- */
+const CALC = [
+  ['Tonelaje del bloque', [['vol', 'Volumen del bloque', 'm³', 2, 'L × A × H'], ['Tmin', 'Tonelaje de mineral (Tmin)', 't', 2, 'Vol × %mineral × ρ mineral'], ['Test', 'Tonelaje de estéril (Test)', 't', 2, 'Vol × %estéril × ρ estéril'], ['Ttot', 'Tonelaje total', 't', 2, 'Tmin + Test']]],
+  ['Costos, recuperación y precio', [['Rt', 'Recuperación total (Rt)', '', 4, 'RPlanta × RMina'], ['gya', 'GYADM', 'US$/t', 2, 'Si está en MUS$/año: ÷ capacidad mina'], ['cmina', 'Costo mina (CMina)', 'US$/t', 2, 'CMineral + GYADM'], ['fino', 'Fino', 'Mt/año', 4, 'Capacidad × Rt × Ley de cabeza'], ['ccom', 'Costo comercialización', 'US$/t', 2, 'Si está en MUS$/año: ÷ Fino'], ['cv', 'Costo de venta (Cv)', 'US$/t', 2, 'CRefino + CComercialización'], ['P', 'Precio del cobre (PCu)', 'US$/t', 2, 'Si está en US$/lb: × lb/t']]],
+  ['Ley de corte y valor de bloques', [['a', 'Coeficiente a', 'US$', 1, 'Tmin × Rt × (PCu − Cv)'], ['bLC', 'Costo fijo para LC (b)', 'US$', 2, 'Tmin × (CMina + CPlanta)'], ['LC', 'Ley de corte (fracción)', '', 5, 'b ÷ a'], ['LCpct', 'Ley de corte', '%', 4, 'LC × 100'], ['b2', "Costo fijo del bloque mineral (b')", 'US$', 2, "b + Test × CEstéril"], ['aS', 'a ÷ escala', '', 2, 'coeficiente de Lm en la matriz'], ['bS', "b' ÷ escala", '', 2, 'término fijo en la matriz'], ['VBe', 'Valor de bloque estéril (VBe)', 'US$', 2, '−(Vol × ρ estéril × CEstéril)'], ['VBeS', 'VBe ÷ escala', '', 2, 'valor del estéril en la matriz']]]
+];
+function viewCalculo(c) {
+  if (!c.ok) return `<div class="card"><h2>Cálculo</h2><p>${c.err || 'Completa los datos de la pestaña <b>Datos</b> para ver el cálculo (faltan ' + c.missing.length + ' campos).'}</p><div class="btns"><button class="btn" data-tab="datos">Ir a Datos</button></div></div>`;
+  const p = c.p;
+  let h = `<div class="eq"><span>Ecuación del bloque mineral (Lm en fracción)</span><b>VBm = ${fmt(p.aS, 2)} · Lm − ${fmt(p.bS, 2)}</b><span>Bloque estéril: VBe = ${fmt(p.VBeS, 2)} · Ley de corte: ${fmt(p.LCpct, 3)} %</span></div>`;
+  h += `<div class="card"><h2>Resultado del pit (${MODES[st.mode]})</h2><div class="big"><div><span>Beneficio neto (matriz)</span><b>${fmt(c.BN, 2)}</b></div><div><span>Beneficio neto</span><b>US$ ${fmt(c.BNus, 0)}</b></div><div><span>Bloques en pit</span><b>${c.cnt}</b></div><div><span>De ellos, mineral</span><b>${c.cntMin}</b></div></div></div>`;
+  CALC.forEach(([g, rows]) => {
+    h += `<div class="card calc"><h2>${g}</h2>`;
+    rows.forEach(([k, lab, u, d, note]) => { h += `<div class="row"><label>${lab}<span class="n">${note}</span></label><span class="v">${fmt(p[k], d)}<i>${u}</i></span></div>`; });
+    h += '</div>';
+  });
+  if (st.ex) h += viewVerif(c);
+  return h;
+}
+function viewVerif(c) {
+  const e = EX[st.ex], p = c.p; const vals = Object.assign({}, p, { BN: c.bnCl, BNus: c.bnCl * num(st.inp.scale) });
+  const labels = { Tmin: 'Tmin', Test: 'Test', Ttot: 'Tonelaje total', gya: 'GYADM', cmina: 'CMina', fino: 'Fino', ccom: 'Ccomercialización', cv: 'Cv', P: 'PCu', a: 'a', bLC: 'b', LCpct: 'LC (%)', b2: "b'", aS: 'a ÷ escala', bS: "b' ÷ escala", VBe: 'VBe', VBeS: 'VBe ÷ escala', BN: 'BN pit de clase (matriz)', BNus: 'BN pit de clase (US$)' };
+  let rows = '';
+  Object.keys(e.ref).forEach(k => {
+    const [rv, dg] = e.ref[k]; const x = rnd(vals[k], dg); const df = x - rv; const okc = Math.abs(df) < Math.pow(10, -dg) / 2 + 1e-9;
+    rows += `<tr><td>${labels[k]}</td><td style="text-align:right">${fmt(vals[k], Math.max(0, dg))}</td><td style="text-align:right">${fmt(rv, Math.max(0, dg))}</td><td style="text-align:center" class="${okc ? 'okc' : 'dif'}">${okc ? '✓' : fmt(df, Math.max(0, dg))}</td></tr>`;
+  });
+  let md = 0, any = false; c.V.forEach((row, i) => row.forEach((v, j) => { const r = e.refM[i] && e.refM[i][j]; if (v !== null && r !== undefined) { md = Math.max(md, Math.abs(v - r)); any = true; } }));
+  return `<div class="card"><h2>Verificación contra la presentación (${e.name})</h2><table class="ver" style="width:100%;border-collapse:collapse"><tr style="color:var(--mut);font-size:11px"><td>Concepto</td><td style="text-align:right">Planilla</td><td style="text-align:right">Diapositiva</td><td style="text-align:center">Dif.</td></tr>${rows}</table>
+  ${any ? `<p class="note" style="margin-top:8px">Máx. diferencia por celda de la matriz: <b>${fmt(md, 2)}</b></p>` : ''}<p class="note" style="color:#a33">${e.note}</p></div>`;
+}
+
+/* ---- Pit ---- */
+function cellClass(c, i, j) {
+  const v = c.V[i][j]; if (v === null) return 'empty';
+  if (i >= c.d[j]) return 'out';
+  if (c.K[i][j] === 'A') return 'air';
+  if (v < 0) return 'neg';
+  const m = c.Vmax; if (m > 0) { if (v >= .75 * m) return 'g4'; if (v >= .5 * m) return 'g3'; if (v >= .25 * m) return 'g2'; }
+  return v > 0 ? 'g1' : 'g0';
+}
+function viewPit(c) {
+  if (!c.ok) return `<div class="card"><h2>Pit</h2><p>${c.err || 'Completa los datos (pestaña Datos) y la matriz para ver el pit.'}</p><div class="btns"><button class="btn" data-tab="datos">Ir a Datos</button></div></div>`;
+  const R = c.R, N = c.N;
+  let h = `<div class="seg">${MODES.map((m, k) => `<button data-act="mode" data-m="${k}" class="${st.mode === k ? 'on' : ''}">${m}</button>`).join('')}</div>
+   <p class="note" style="margin:-2px 2px 10px">${MODE_DESC[st.mode]}</p>
+   <div class="card"><div class="big"><div><span>Beneficio neto (matriz)</span><b>${fmt(c.BN, 2)}</b></div><div><span>Beneficio neto</span><b>US$ ${fmt(c.BNus, 0)}</b></div><div><span>Bloques en pit / mineral</span><b>${c.cnt} / ${c.cntMin}</b></div><div><span>Ajustes manuales</span><b>${c.nOvr}</b></div></div>
+   <p class="note" style="margin:8px 0 0;${(!c.valid || c.bad) ? 'color:var(--bad);font-weight:700' : ''}">${!c.valid ? '⚠ Pit manual inválido: pendiente mayor a 45° o fuera de rango' : (st.mode === 2 ? '✓ Pit manual válido' : '✓ Pit válido (pendiente 45°)')}${c.bad ? ' · ⚠ ' + c.bad + ' celda(s) con dato no válido' : ''}</p></div>`;
+  h += `<div class="card"><h2>Matriz de valores (US$ ÷ ${fmt(num(st.inp.scale), 0)})</h2><div class="scroll"><table class="mx"><thead><tr><th class="corner">i/j</th>${Array.from({ length: N }, (_, j) => `<th>${j + 1}</th>`).join('')}</tr></thead><tbody>`;
+  for (let i = 0; i < R; i++) {
+    h += `<tr><th>${i + 1}</th>`;
+    for (let j = 0; j < N; j++) {
+      const cl = cellClass(c, i, j), v = c.V[i][j], inpit = v !== null && i < c.d[j]; const sh = [];
+      if (inpit) {
+        if (i === c.d[j] - 1) sh.push('inset 0 -3px 0 #14213d');
+        if (j > 0 && c.d[j - 1] <= i) sh.push('inset 3px 0 0 #14213d');
+        if (j < N - 1 && c.d[j + 1] <= i) sh.push('inset -3px 0 0 #14213d');
+      }
+      h += `<td class="${cl} ${c.O[i][j] ? 'ovr' : ''}" ${sh.length ? `style="box-shadow:${sh.join(',')}"` : ''}><button data-act="blk" data-i="${i}" data-j="${j}">${v === null ? '' : fmt(v, 2)}</button></td>`;
+    }
+    h += '</tr>';
+  }
+  if (st.mode === 2) {
+    h += `<tr class="dr"><th>+</th>${Array.from({ length: N }, (_, j) => `<td><button data-act="dm" data-j="${j}" data-s="1">+</button></td>`).join('')}</tr>`;
+  }
+  h += `<tr class="dr"><th>d</th>${Array.from({ length: N }, (_, j) => `<td><div>${c.d[j]}</div></td>`).join('')}</tr>`;
+  if (st.mode === 2) {
+    h += `<tr class="dr"><th>−</th>${Array.from({ length: N }, (_, j) => `<td><button data-act="dm" data-j="${j}" data-s="-1">−</button></td>`).join('')}</tr>`;
+  }
+  h += `</tbody></table></div>
+   <div class="legend"><span style="background:#BDD7EE">Aire</span><span style="background:#F4B6B0">Estéril / &lt; LC</span><span style="background:#A9DFBF">Mineral +</span><span style="background:#1E8449;color:#fff">Mineral ++</span><span style="background:#EAECEE;color:#888">Fuera del pit</span><span style="outline:2px solid #7030A0;background:#fff;color:#5b2380">Ajuste manual</span></div>
+   <p class="note" style="margin:8px 0 0">La línea oscura marca el contorno del pit. <b>d</b> = bloques extraídos en cada columna. Toca un bloque para ver su detalle o ajustarlo.</p>
+   ${st.mode !== 2 ? '<div class="btns" style="margin-top:10px"><button class="btn sec sm" data-act="tomanual">Usar este pit como base manual</button></div>' : ''}</div>`;
+  const mx = Math.max(c.bnCl, c.bnOp, c.bnMan, 1e-9);
+  const bar = (lab, x, ok) => `<div class="note" style="margin-top:2px"><b>${lab}</b> · ${fmt(x, 2)} · US$ ${fmt(x * num(st.inp.scale), 0)}${ok ? '' : ' (inválido)'}</div><div class="bar"><i style="width:${Math.max(0, x) / mx * 100}%"></i><em>${fmt(x, 2)}</em></div>`;
+  const gain = c.bnOp - c.bnCl;
+  h += `<div class="card"><h2>Comparación de métodos</h2>${bar('Clase', c.bnCl, true)}${bar('Óptimo 45°', c.bnOp, true)}${c.dMan.some(x => x > 0) ? bar('Manual', c.bnMan, c.manOk) : ''}
+   <p class="note">${gain > 1e-6 ? `El pit óptimo supera al de clase en <b>${fmt(gain, 2)}</b> (US$ ${fmt(gain * num(st.inp.scale), 0)}): el cono de clase deja afuera bloques positivos.` : 'En esta sección el pit de clase coincide con el óptimo.'}</p></div>`;
+  return h;
+}
+
+/* ---- Bloques ---- */
+function viewBloques(c) {
+  if (!c.ok) return `<div class="card"><h2>Lista de bloques</h2><p>${c.err || 'Completa los datos y la matriz para ver la lista.'}</p><div class="btns"><button class="btn" data-tab="datos">Ir a Datos</button></div></div>`;
+  const items = [];
+  for (let i = 0; i < c.R; i++) for (let j = 0; j < c.N; j++) if (c.V[i][j] !== null) items.push({ i, j, pit: i < c.d[j] });
+  const F = { all: () => true, pit: x => x.pit, out: x => !x.pit, min: x => c.T[x.i][x.j] === 'Mineral', ovr: x => c.O[x.i][x.j] };
+  const cnt = k => items.filter(F[k]).length;
+  const fl = [['all', 'Todos'], ['pit', 'En pit'], ['out', 'Fuera'], ['min', 'Mineral'], ['ovr', 'Ajustados']];
+  let h = `<div class="filters">${fl.map(([k, t]) => `<button data-act="filt" data-f="${k}" class="${st.filt === k ? 'on' : ''}">${t} (${cnt(k)})</button>`).join('')}</div>
+   <div class="card" style="padding:0;overflow:hidden"><table class="ls"><thead><tr><th>Bloque</th><th>Dato</th><th>Tipo</th><th>Valor</th><th>Pit</th></tr></thead><tbody>`;
+  items.filter(F[st.filt]).forEach(x => {
+    const { i, j } = x; const cl = cellClass(c, i, j); const raw = c.O[i][j] ? st.ovr[i + ',' + j] : st.mat[i][j];
+    h += `<tr data-act="blk" data-i="${i}" data-j="${j}"><td>${i + 1},${j + 1}</td><td>${esc(showCell(normCell(raw) || '?'))}${c.O[i][j] ? ' <span style="color:#7030A0">✎</span>' : ''}</td><td style="font-size:12px">${c.T[i][j]}</td><td class="val ${cl}">${fmt(c.V[i][j], 2)}</td><td class="${x.pit ? 'pit-y' : 'pit-n'}">${x.pit ? 'Sí' : 'No'}</td></tr>`;
+  });
+  h += `</tbody></table></div><p class="note">Toca un bloque para ajustar su dato (A, E o ley %). El ajuste reemplaza al de la matriz inicial y el pit se recalcula.</p>`;
+  return h;
+}
+
+/* ======================= hoja inferior ======================= */
+let sh = null;
+function openSheet(html, ctx) { sh = ctx || null; $('#sheet').innerHTML = html; $('#back').style.display = 'block'; requestAnimationFrame(() => $('#sheet').classList.add('open')); const inp = $('#sheet input,#sheet textarea'); if (inp) setTimeout(() => { inp.focus(); if (inp.select) inp.select(); }, 250); }
+function closeSheet() { $('#sheet').classList.remove('open'); $('#back').style.display = 'none'; sh = null; }
+function nextCell(i, j, dir, limit) { const R = st.rows, N = st.cols; let k = i * N + j + dir; if (k < 0 || k >= R * N) return null; return [Math.floor(k / N), k % N]; }
+function sheetCell(i, j, kind) {
+  const key = i + ',' + j; const c = compute(st);
+  const cur = kind === 'ini' ? st.mat[i][j] : (st.ovr[key] || '');
+  let info = '';
+  if (kind === 'ovr') {
+    const hasO = c.O[i][j];
+    info = `<div class="kv"><span>Dato en la matriz inicial</span><b>${esc(showCell(normCell(st.mat[i][j]) || '—'))}</b></div>
+    <div class="kv"><span>Tipo</span><b>${c.T[i][j]}</b></div><div class="kv"><span>Valor (÷ escala)</span><b>${fmt(c.V[i][j], 2)}</b></div>
+    <div class="kv"><span>Valor en US$</span><b>${c.V[i][j] === null ? '—' : fmt(c.V[i][j] * num(st.inp.scale), 0)}</b></div>
+    <div class="kv"><span>¿Dentro del pit?</span><b>${c.V[i][j] === null ? '—' : (i < c.d[j] ? 'Sí' : 'No')}</b></div>
+    <div class="kv"><span>Ajuste manual</span><b>${hasO ? 'activo' : 'ninguno'}</b></div>`;
+  }
+  openSheet(`<h3>${kind === 'ini' ? 'Dato inicial' : 'Ajustar bloque'} · fila ${i + 1}, columna ${j + 1}</h3>${info}
+    <input id="cin" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="A, E o ley %" value="${esc(showCell(cur))}">
+    <div class="quick"><button class="btn sec" data-sa="A">A · aire</button><button class="btn sec" data-sa="E">E · estéril</button><button class="btn warn" data-sa="clr">${kind === 'ini' ? 'Borrar' : 'Quitar ajuste'}</button></div>
+    <div class="navr"><button class="btn sec" data-sa="prev">◀</button><button class="btn" data-sa="ok">Aplicar</button><button class="btn sec" data-sa="next">▶</button></div>`, { t: kind, i, j });
+}
+function applyCell(val, move) {
+  if (!sh) return;
+  const { t, i, j } = sh; const key = i + ',' + j; const nv = normCell(val);
+  if (nv === null) { toast('Dato no válido: usa A, E o un número'); return false; }
+  if (t === 'ini') st.mat[i][j] = nv; else { if (nv === '') delete st.ovr[key]; else st.ovr[key] = nv; }
+  st.ex = null; save();
+  if (move) { const nx = nextCell(i, j, move); if (nx) { render(); sheetCell(nx[0], nx[1], t); return true; } }
+  closeSheet(); render(); return true;
+}
+
+/* ======================= eventos ======================= */
+document.addEventListener('click', e => {
+  const sa = e.target.closest('[data-sa]'); if (sa && sh) {
+    const a = sa.dataset.sa, v = $('#cin').value;
+    if (a === 'A' || a === 'E') applyCell(a, 1); else if (a === 'clr') applyCell('', 0); else if (a === 'ok') applyCell(v, 0);
+    else if (a === 'next') { const ok = applyCell(v, 1); if (ok === true && !sh) { } } else if (a === 'prev') { applyCell(v, -1); }
+    return;
+  }
+  const t = e.target.closest('[data-tab]'); if (t) { st.tab = t.dataset.tab; save(); render(); return; }
+  const b = e.target.closest('[data-act]'); if (!b) { if (e.target.id === 'back') closeSheet(); return; }
+  const a = b.dataset.act, d = b.dataset;
+  if (a === 'ex') loadExample(d.id);
+  else if (a === 'clear') openSheet(`<h3>¿Limpiar todo?</h3><p class="note">Se borran los datos, la matriz y los ajustes manuales.</p><div class="navr"><button class="btn sec" data-act="close">Cancelar</button><button class="btn warn" data-act="clearok">Limpiar</button></div>`);
+  else if (a === 'clearok') { st = defaultState(); st.tab = 'datos'; save(); closeSheet(); render(); toast('Datos borrados'); }
+  else if (a === 'close') closeSheet();
+  else if (a === 'rows') { st.rows = Math.max(1, Math.min(MAXR, st.rows + Number(d.s))); save(); render(); }
+  else if (a === 'cols') { st.cols = Math.max(1, Math.min(MAXC, st.cols + Number(d.s))); save(); render(); }
+  else if (a === 'cell') sheetCell(Number(d.i), Number(d.j), 'ini');
+  else if (a === 'blk') sheetCell(Number(d.i), Number(d.j), 'ovr');
+  else if (a === 'clearmat') openSheet(`<h3>¿Borrar la matriz?</h3><p class="note">Se vacían todos los bloques y los ajustes manuales.</p><div class="navr"><button class="btn sec" data-act="close">Cancelar</button><button class="btn warn" data-act="clearmatok">Borrar</button></div>`);
+  else if (a === 'clearmatok') { st.mat = blankMat(); st.ovr = {}; st.ex = null; save(); closeSheet(); render(); }
+  else if (a === 'paste') openSheet(`<h3>Pegar matriz</h3><p class="note">Pega filas de datos (desde Excel o texto). Separa las columnas con tabulación, espacio o punto y coma. Usa A, E o la ley en % (coma o punto decimal).</p><textarea id="pta" placeholder="A E 0,98 A&#10;E 0,85 0,37 1,46"></textarea><div class="navr" style="margin-top:10px"><button class="btn sec" data-act="close">Cancelar</button><button class="btn" data-act="pasteok">Cargar</button></div>`);
+  else if (a === 'pasteok') pasteMatrix($('#pta').value);
+  else if (a === 'mode') setMode(Number(d.m));
+  else if (a === 'dm') { const j = Number(d.j); const c = compute(st); st.dman[j] = Math.max(0, Math.min(c.R, (st.dman[j] | 0) + Number(d.s))); st.ex = st.ex; save(); render(); keepScroll(); }
+  else if (a === 'tomanual') { const c = compute(st); st.dman = Array(MAXC).fill(0); c.d.forEach((x, j) => st.dman[j] = x); st.mode = 2; save(); render(); toast('Pit copiado a manual'); }
+  else if (a === 'filt') { st.filt = d.f; save(); render(); }
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+  st.inp[k] = e.target.value; st.ex = null; save();
+  const c = updateHeader();
+  document.querySelectorAll('input[data-k]').forEach(el => el.classList.toggle('miss', c.missing.includes(el.dataset.k)));
+  const chip = $('#okchip'); if (chip) { chip.className = 'chip ' + (c.ok ? 'ok' : 'no'); chip.textContent = c.ok ? 'SÍ' : 'FALTAN ' + c.missing.length; }
+  if (k === 'pmin') { const pm = num(e.target.value); $('#estPct').textContent = isFinite(pm) ? fmt(100 - pm, 2) : '—'; }
+});
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.k; if (!k || e.target.tagName !== 'SELECT') return;
+  st.inp[k] = e.target.value; st.ex = null; save(); updateHeader();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && sh && e.target.id === 'cin') { e.preventDefault(); applyCell(e.target.value, 1); } });
+function keepScroll() { }
+function setMode(m) {
+  if (m === 2 && st.dman.every(x => !x)) { const c = compute(st); c.d.forEach((x, j) => st.dman[j] = x); }
+  st.mode = m; save();
+  const y = window.scrollY, sc = document.querySelector('.scroll'); const sx = sc ? sc.scrollLeft : 0;
+  render(); window.scrollTo(0, y); const sc2 = document.querySelector('.scroll'); if (sc2) sc2.scrollLeft = sx;
+}
+function pasteMatrix(text) {
+  const rows = text.split(/\r?\n/).map(l => l.trim()).filter(l => l).map(l => l.split(/[\t;\s]+/).filter(x => x !== ''));
+  if (!rows.length) { toast('No hay datos para cargar'); return; }
+  const nm = blankMat(); let bad = 0;
+  rows.slice(0, MAXR).forEach((r, i) => r.slice(0, MAXC).forEach((v, j) => { const n = normCell(v); if (n === null) { bad++; nm[i][j] = ''; } else nm[i][j] = n; }));
+  st.mat = nm; st.rows = Math.min(MAXR, rows.length); st.cols = Math.min(MAXC, Math.max(...rows.map(r => r.length))); st.ovr = {}; st.ex = null; save(); closeSheet(); render();
+  toast(bad ? 'Matriz cargada (' + bad + ' dato(s) no válidos)' : 'Matriz cargada');
+}
+// para el modo manual: mantener el scroll horizontal de la matriz al pulsar +/−
+(function () {
+  const orig = render;
+  window.render = render = function () { const sc = document.querySelector('.scroll'); const sx = sc ? sc.scrollLeft : 0, y = window.scrollY; const wasPit = st.tab === 'pit'; orig(); if (wasPit) { const s2 = document.querySelector('.scroll'); if (s2) s2.scrollLeft = sx; window.scrollTo(0, y); } };
+})();
+
+load(); render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { })); }
+</script>
+</body>
+</html>
