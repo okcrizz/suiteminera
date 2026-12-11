@@ -306,6 +306,15 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 .bk:hover .del, .bk:focus-within .del { opacity: 1; }
 .bk .del[data-armed] { padding: 0 9px; font-size: 11px; white-space: nowrap; }
 .bk.flat .del { top: 50%; left: auto; right: -12px; transform: translateY(-50%); }
+.mbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:18px;background:var(--tile-dark);color:var(--on-dark);font-size:15px}
+.mbar[hidden]{display:none}
+.mbar button{font:inherit;font-size:14px;min-height:36px;padding:0 16px;border-radius:980px;border:1px solid #4a4640;background:transparent;color:var(--on-dark);cursor:pointer}
+.mbar button.danger{background:#c0392b;border-color:#c0392b;color:#fff}
+.mbar button:disabled{opacity:.4;cursor:default}
+.managing .bk .del{display:none}
+.managing .bk .book{outline:2px solid transparent;outline-offset:2px;cursor:pointer}
+.managing .bk.sel .book{outline-color:#c0392b;filter:brightness(.65) saturate(.6)}
+.managing .bk.sel::after{content:"✓";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:#c0392b;color:#fff;font-size:13px;line-height:22px;text-align:center;z-index:3}
 .tip { position: fixed; z-index: 50; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; width: 348px; max-width: calc(100vw - 16px); padding: 16px; border-radius: 18px; background: var(--tile-dark); color: var(--on-dark); box-shadow: 0 24px 48px -16px rgba(0,0,0,.65); pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity .15s, transform .15s; }
 .tip.on { opacity: 1; transform: none; }
 .cov { position: relative; width: 124px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px 8px 8px 3px; background: var(--bk, #3a3733); box-shadow: 0 14px 22px -12px rgba(0,0,0,.8); }
@@ -706,19 +715,19 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     <div class="uploader" id="up" hidden>
       <label class="drop" id="drop" for="file">
         <strong>Arrastra tus archivos aquí o elígelos</strong>
-        <span>PDF, imágenes, videos MP4 o WebM y texto. Hasta 20 MB cada uno. Las imágenes que cargues juntas se unen en un solo PDF. Los documentos Word (.docx) conviértelos antes a PDF.</span>
+        <span>PDF, imágenes, videos MP4 o WebM y texto. Hasta 20 MB cada uno. Cada archivo se carga por separado, con su propio nombre. Los documentos Word (.docx) conviértelos antes a PDF.</span>
         <input id="file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.svg,.mp4,.webm,.csv,.md,.json,.txt">
       </label>
       <div class="staged" id="staged"></div>
       <div class="merge" id="merge" hidden>
-        <label class="chk" for="merge-on"><input type="checkbox" id="merge-on" checked> Unir las <b id="merge-n">0</b> imágenes en un solo PDF, ordenadas por nombre</label>
+        <label class="chk" for="merge-on"><input type="checkbox" id="merge-on"> Unir las <b id="merge-n">0</b> imágenes en un solo PDF, ordenadas por nombre</label>
         <label for="merge-title">Título del PDF
-          <input id="merge-title" placeholder="Si lo dejas vacío, usa el tema" autocomplete="off">
+          <input id="merge-title" placeholder="Si lo dejas vacío, usa el nombre del primer archivo" autocomplete="off">
         </label>
       </div>
       <div class="up-row">
         <label for="up-topic">Tema de estos archivos
-          <input id="up-topic" list="topics" placeholder="Ej.: Perforación y tronadura" autocomplete="off">
+          <input id="up-topic" list="topics" placeholder="Vacío = usa el nombre del archivo" autocomplete="off">
         </label>
         <datalist id="topics"></datalist>
         <button class="btn" id="up-go" type="button" disabled>Cargar</button>
@@ -728,8 +737,10 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 
     <div class="lib-tools">
       <input id="lib-q" class="search" type="search" placeholder="Buscar en la biblioteca" aria-label="Buscar en la biblioteca" autocomplete="off">
+      <button class="chip" id="lib-manage" type="button" hidden aria-pressed="false">Gestionar</button>
       <div class="pick" id="lib-chips" hidden><select id="lib-topic" class="select" aria-label="Filtrar por tema"></select></div>
     </div>
+    <div class="mbar" id="mbar" hidden></div>
     <div class="lib-grid" id="lib-grid" aria-live="polite"></div>
     <p class="note" id="lib-count"></p>
   </section>
@@ -743,7 +754,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     var $ = function (id) { return document.getElementById(id); };
     var up = $('up'), drop = $('drop'), file = $('file'), staged = $('staged'), topicIn = $('up-topic'), topicList = $('topics'),
         go = $('up-go'), msg = $('up-msg'), q = $('lib-q'), chips = $('lib-chips'), grid = $('lib-grid'), count = $('lib-count');
-    var S = { docs: [], topic: 'all', q: '', shown: PAGE, staged: [], db: null, assets: null, loaded: false, error: '', busy: false, merge: true, stat: false };
+    var S = { docs: [], topic: 'all', q: '', shown: PAGE, staged: [], db: null, assets: null, loaded: false, error: '', busy: false, merge: false, manage: false, sel: {}, mmsg: '', mbusy: false, vis: [], stat: false };
     var mergeBox = $('merge'), mergeOn = $('merge-on'), mergeN = $('merge-n'), mergeTitle = $('merge-title'), topicSel = $('lib-topic');
 
     function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -790,6 +801,9 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       grid.textContent = '';
       count.textContent = '';
       grid.className = list.length ? 'case' : 'lib-grid';
+      if (S.manage) grid.classList.add('managing');
+      S.vis = list.map(function (d) { return d.id; });
+      updMbar();
       list.sort(function (a, b) { return (a.topic || '').localeCompare(b.topic || '', 'es') || (a.title || '').localeCompare(b.title || '', 'es'); });
       if (!list.length) {
         var e = h('div', 'lib-empty');
@@ -945,6 +959,14 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       a.appendChild(h('span', 'sp', d.title || d.name || 'Sin título'));
       var kd = kind(d.contentType);
       a.appendChild(h('span', 'pg', kd === 'pdf' ? 'PDF' : kd === 'img' ? 'IMG' : kd === 'video' ? 'VID' : 'TXT'));
+      if (S.manage && S.assets) {
+        if (S.sel[d.id]) wrap.classList.add('sel');
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (S.sel[d.id]) delete S.sel[d.id]; else S.sel[d.id] = 1;
+          wrap.classList.toggle('sel', !!S.sel[d.id]); S.mmsg = ''; updMbar();
+        });
+      }
       a.addEventListener('mouseenter', function () { showTip(d, a); });
       a.addEventListener('focus', function () { showTip(d, a); });
       a.addEventListener('mouseleave', hideTip);
@@ -992,6 +1014,52 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       }
       return w2;
     }
+
+    var manBtn = $('lib-manage'), mbar = $('mbar');
+    function selIds() { return Object.keys(S.sel); }
+    function updMbar() {
+      mbar.hidden = !S.manage;
+      manBtn.setAttribute('aria-pressed', S.manage ? 'true' : 'false');
+      manBtn.textContent = S.manage ? 'Salir de gestión' : 'Gestionar';
+      if (!S.manage) return;
+      var n = selIds().length;
+      mbar.textContent = '';
+      mbar.appendChild(h('span', '', S.mmsg || (n ? n + (n === 1 ? ' seleccionado' : ' seleccionados') : 'Toca los libros que quieras eliminar')));
+      var all = h('button', '', 'Seleccionar los ' + S.vis.length + ' filtrados'); all.type = 'button';
+      all.addEventListener('click', function () { S.sel = {}; S.vis.forEach(function (id) { S.sel[id] = 1; }); S.mmsg = ''; render(); });
+      var none = h('button', '', 'Limpiar'); none.type = 'button'; none.disabled = !n;
+      none.addEventListener('click', function () { S.sel = {}; S.mmsg = ''; render(); });
+      var del = h('button', 'danger', 'Eliminar' + (n ? ' (' + n + ')' : '')); del.type = 'button'; del.disabled = !n || S.mbusy;
+      del.addEventListener('click', function () {
+        if (!del.dataset.armed) {
+          del.dataset.armed = '1'; del.textContent = '¿Seguro? Toca otra vez';
+          setTimeout(function () { if (del.isConnected) { delete del.dataset.armed; del.textContent = 'Eliminar (' + n + ')'; } }, 4000);
+          return;
+        }
+        delSel();
+      });
+      mbar.appendChild(all); mbar.appendChild(none); mbar.appendChild(del);
+    }
+    async function delSel() {
+      var ids = selIds(), byId = {}, ok = 0, fail = 0;
+      S.docs.forEach(function (d) { byId[d.id] = d; });
+      S.mbusy = true;
+      for (var i = 0; i < ids.length; i++) {
+        var d = byId[ids[i]];
+        if (!d) { delete S.sel[ids[i]]; continue; }
+        S.mmsg = 'Eliminando ' + (i + 1) + ' de ' + ids.length + '…'; updMbar();
+        try {
+          await S.db.doc('library/' + d.id).delete();
+          try { await S.assets.delete(d.asset); } catch (e) {}
+          if (d.cover) { try { await S.assets.delete(d.cover); } catch (e) {} }
+          delete S.sel[d.id]; ok++;
+        } catch (e) { fail++; }
+      }
+      S.mbusy = false;
+      S.mmsg = ok + (ok === 1 ? ' documento eliminado' : ' documentos eliminados') + (fail ? '. ' + fail + ' con error, reintenta.' : '.');
+      render();
+    }
+    manBtn.addEventListener('click', function () { S.manage = !S.manage; S.sel = {}; S.mmsg = ''; hideTip(); render(); });
 
     function mergeable(it) { return !it.err && it.ct.indexOf('image/') === 0 && it.ct !== 'image/svg+xml'; }
 
@@ -1078,7 +1146,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     async function upload() {
       var valid = S.staged.filter(function (i) { return !i.err; });
       if (!valid.length || S.busy) return;
-      var topic = (topicIn.value || '').trim() || 'Otros', okN = 0, failN = 0, notes = [];
+      var typed = (topicIn.value || '').trim(), topic = typed || 'Otros', okN = 0, failN = 0, notes = [];
       var group = S.merge ? valid.filter(mergeable) : [];
       var singles = valid.filter(function (i) { return group.indexOf(i) < 0; });
       S.busy = true; renderStaged();
@@ -1086,13 +1154,14 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       if (group.length) {
         var made = [];
         try {
-          var title = (mergeTitle.value || '').trim() || topic;
+          var title = (mergeTitle.value || '').trim() || typed || group[0].file.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ');
+          var gtopic = typed || title;
           var built = await buildPdf(group.map(function (g) { return g.file; }));
           msg.textContent = 'Cargando el PDF (' + fmt(built.blob.size) + ')…';
           var r = await S.assets.upload(built.blob, { type: 'application/pdf' }); made.push(r.id);
           var cv = built.cover ? await S.assets.upload(built.cover, { type: 'image/jpeg' }) : null;
           if (cv) made.push(cv.id);
-          await S.db.collection('library').add({ title: title, topic: topic, asset: r.id, cover: cv ? cv.id : '', contentType: 'application/pdf', size: r.sizeBytes, name: title + '.pdf', pages: built.pages, createdAt: Date.now() });
+          await S.db.collection('library').add({ title: title, topic: gtopic, asset: r.id, cover: cv ? cv.id : '', contentType: 'application/pdf', size: r.sizeBytes, name: title + '.pdf', pages: built.pages, createdAt: Date.now() });
           group.forEach(function (g) { g.done = true; }); okN++;
         } catch (e) {
           failN++;
@@ -1107,7 +1176,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
         msg.textContent = 'Cargando ' + (n + 1) + ' de ' + singles.length + ': ' + it.file.name;
         try {
           r2 = await S.assets.upload(it.file, { type: it.ct });
-          await S.db.collection('library').add({ title: (it.title || it.file.name).trim(), topic: topic, asset: r2.id, contentType: r2.contentType, size: r2.sizeBytes, name: it.file.name, createdAt: Date.now() });
+          await S.db.collection('library').add({ title: (it.title || it.file.name).trim(), topic: typed || (it.title || it.file.name.replace(/\.[^.]+$/, '')).trim(), asset: r2.id, contentType: r2.contentType, size: r2.sizeBytes, name: it.file.name, createdAt: Date.now() });
           it.done = true; okN++;
         } catch (e) {
           it.err = errText(e); failN++;
@@ -1161,6 +1230,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       try { canEdit = user ? await user.canEdit() : false; } catch (e) {}
       if (canEdit) { try { S.assets = await c.use('assets'); } catch (e) {} }
       up.hidden = !(S.assets && S.db);
+      manBtn.hidden = !(S.assets && S.db);
       if (!S.db) { loadStatic(); return; }
       S.db.collection('library').orderBy('createdAt', 'desc').limit(500).onSnapshot(function (snap) {
         S.docs = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
