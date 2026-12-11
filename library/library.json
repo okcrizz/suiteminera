@@ -1514,5 +1514,441 @@
     "size": 498885,
     "date": "2026-10-21",
     "cover": "library/img-0554.cover.jpg"
+  },
+  {
+    "title": "Hormigón en tiempo caluroso",
+    "topic": "Otros",
+    "file": "library/hormigon-en-tiempo-caluroso-be70.pdf",
+    "type": "application/pdf",
+    "size": 12793060,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Comportamiento Mecánico del macizo rocoso",
+    "topic": "Otros",
+    "file": "library/comportamiento-mecanico-del-macizo-rocoso-6abd.pdf",
+    "type": "application/pdf",
+    "size": 2769772,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Macizo rocoso, apunte n 2",
+    "topic": "Otros",
+    "file": "library/macizo-rocoso-apunte-n-2-23be.pdf",
+    "type": "application/pdf",
+    "size": 1445621,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Molienda de minerales",
+    "topic": "Otros",
+    "file": "library/molienda-de-minerales-0ea9.pdf",
+    "type": "application/pdf",
+    "size": 7457402,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Caracterización Geomecanica del macizo rocoso",
+    "topic": "Otros",
+    "file": "library/caracterizacion-geomecanica-del-macizo-rocoso-835f.pdf",
+    "type": "application/pdf",
+    "size": 4608247,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Cinética Química, liberación de la Mena",
+    "topic": "Otros",
+    "file": "library/cinetica-quimica-liberacion-de-la-mena-b0af.pdf",
+    "type": "application/pdf",
+    "size": 972123,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Clasificación granulométrica y Transporte de minerales",
+    "topic": "Otros",
+    "file": "library/clasificacion-granulometrica-y-transporte-de-minerales-c92a.pdf",
+    "type": "application/pdf",
+    "size": 3528919,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Estructura geológica del macizo rocoso",
+    "topic": "Otros",
+    "file": "library/estructura-geologica-del-macizo-rocoso-7d54.pdf",
+    "type": "application/pdf",
+    "size": 686587,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Fundamentos aplicados a la fortificación minera",
+    "topic": "Otros",
+    "file": "library/fundamentos-aplicados-a-la-fortificacion-minera-43e5.pdf",
+    "type": "application/pdf",
+    "size": 4260616,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Hidro ciclones en minería",
+    "topic": "Otros",
+    "file": "library/hidro-ciclones-en-mineria-31c1.pdf",
+    "type": "application/pdf",
+    "size": 2871214,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Hidro metalurgia del cobre, equilibrio, termodinámicas y electroQuímica",
+    "topic": "Otros",
+    "file": "library/hidro-metalurgia-del-cobre-equilibrio-termodinamicas-y-electroquimica-c46c.pdf",
+    "type": "application/pdf",
+    "size": 971772,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Lixiviacion en pilas de cobre",
+    "topic": "Otros",
+    "file": "library/lixiviacion-en-pilas-de-cobre-844e.pdf",
+    "type": "application/pdf",
+    "size": 106026,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Métodos de construcción de túneles NATM",
+    "topic": "Otros",
+    "file": "library/metodos-de-construccion-de-tuneles-natm-3162.pdf",
+    "type": "application/pdf",
+    "size": 6321384,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Operación de Chancado",
+    "topic": "Otros",
+    "file": "library/operacion-de-chancado-3172.pdf",
+    "type": "application/pdf",
+    "size": 4676245,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Riesgos asociados al procesamiento hidro metalúrgico de minerales oxidados",
+    "topic": "Otros",
+    "file": "library/riesgos-asociados-al-procesamiento-hidro-metalurgico-de-minerales-oxidados-934d.pdf",
+    "type": "application/pdf",
+    "size": 4126987,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Room and Pilar cámaras y pilares",
+    "topic": "Otros",
+    "file": "library/room-and-pilar-camaras-y-pilares-3a6a.pdf",
+    "type": "application/pdf",
+    "size": 3693582,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Sistema Q de Barton",
+    "topic": "Otros",
+    "file": "library/sistema-q-de-barton-cab1.pdf",
+    "type": "application/pdf",
+    "size": 4742935,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Tipos de molinos en Molienda de minerales",
+    "topic": "Otros",
+    "file": "library/tipos-de-molinos-en-molienda-de-minerales-00b9.pdf",
+    "type": "application/pdf",
+    "size": 3250504,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Otros",
+    "topic": "Otros",
+    "file": "library/otros-b964.pdf",
+    "type": "application/pdf",
+    "size": 14932038,
+    "date": "2026-12-11",
+    "cover": "library/otros-b964.cover.jpg",
+    "pages": 32
+  },
+  {
+    "title": "Capex y opex",
+    "topic": "Capex y opex",
+    "file": "library/capex-y-opex-f2b5.pdf",
+    "type": "application/pdf",
+    "size": 521834,
+    "date": "2026-12-11",
+    "cover": "library/capex-y-opex-f2b5.cover.jpg",
+    "pages": 1
+  },
+  {
+    "title": "Controles estructurales de mineralización",
+    "topic": "Controles estructurales de mineralización",
+    "file": "library/controles-estructurales-de-mineralizacion-b87b.pdf",
+    "type": "application/pdf",
+    "size": 489851,
+    "date": "2026-12-11",
+    "cover": "library/controles-estructurales-de-mineralizacion-b87b.cover.jpg",
+    "pages": 1
+  },
+  {
+    "title": "Geología estructural",
+    "topic": "Geología estructural",
+    "file": "library/geologia-estructural-c767.pdf",
+    "type": "application/pdf",
+    "size": 512233,
+    "date": "2026-12-11",
+    "cover": "library/geologia-estructural-c767.cover.jpg",
+    "pages": 1
+  },
+  {
+    "title": "Sistema RMR",
+    "topic": "Sistema RMR",
+    "file": "library/sistema-rmr-2221.pdf",
+    "type": "application/pdf",
+    "size": 460045,
+    "date": "2026-12-11",
+    "cover": "library/sistema-rmr-2221.cover.jpg",
+    "pages": 1
+  },
+  {
+    "title": "Sistema Q de barton",
+    "topic": "Sistema Q de barton",
+    "file": "library/sistema-q-de-barton-be33.pdf",
+    "type": "application/pdf",
+    "size": 483772,
+    "date": "2026-12-11",
+    "cover": "library/sistema-q-de-barton-be33.cover.jpg",
+    "pages": 1
+  },
+  {
+    "title": "Alteración hydrothermal",
+    "topic": "Alteración hydrothermal",
+    "file": "library/alteracion-hydrothermal-9c6b.jpg",
+    "type": "image/jpeg",
+    "size": 1186057,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Análisis stereo gráfico",
+    "topic": "Análisis stereo gráfico",
+    "file": "library/analisis-stereo-grafico-3bab.jpg",
+    "type": "image/jpeg",
+    "size": 1270078,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Background y threeshold",
+    "topic": "Background y threeshold",
+    "file": "library/background-y-threeshold-10a8.jpg",
+    "type": "image/jpeg",
+    "size": 1179872,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Capex y opex",
+    "topic": "Capex y opex",
+    "file": "library/capex-y-opex-8281.jpg",
+    "type": "image/jpeg",
+    "size": 901422,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Definición, banco",
+    "topic": "Definición, banco",
+    "file": "library/definicion-banco-12a4.jpg",
+    "type": "image/jpeg",
+    "size": 1101420,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Depósitos tipo Skarn",
+    "topic": "Depósitos tipo Skarn",
+    "file": "library/depositos-tipo-skarn-a01e.jpg",
+    "type": "image/jpeg",
+    "size": 1269208,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Diagrama de bloques",
+    "topic": "Diagrama de bloques",
+    "file": "library/diagrama-de-bloques-3ff5.jpg",
+    "type": "image/jpeg",
+    "size": 1361039,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Elementos Pathfinder",
+    "topic": "Elementos Pathfinder",
+    "file": "library/elementos-pathfinder-e9b7.jpg",
+    "type": "image/jpeg",
+    "size": 1186874,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Esfuerzo y deformación de las rocas",
+    "topic": "Esfuerzo y deformación de las rocas",
+    "file": "library/esfuerzo-y-deformacion-de-las-rocas-1f9a.jpg",
+    "type": "image/jpeg",
+    "size": 1349772,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Estructuras geológicas",
+    "topic": "Estructuras geológicas",
+    "file": "library/estructuras-geologicas-ae47.jpg",
+    "type": "image/jpeg",
+    "size": 1359971,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Fallas elemento y clasificación",
+    "topic": "Fallas elemento y clasificación",
+    "file": "library/fallas-elemento-y-clasificacion-0fff.jpg",
+    "type": "image/jpeg",
+    "size": 1445513,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Fallas y mineralización",
+    "topic": "Fallas y mineralización",
+    "file": "library/fallas-y-mineralizacion-a5f8.jpg",
+    "type": "image/jpeg",
+    "size": 1356652,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Geo Química",
+    "topic": "Geo Química",
+    "file": "library/geo-quimica-0644.jpg",
+    "type": "image/jpeg",
+    "size": 1257292,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Geofísica aplicada",
+    "topic": "Geofísica aplicada",
+    "file": "library/geofisica-aplicada-fbc8.jpg",
+    "type": "image/jpeg",
+    "size": 1195028,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Geoquímica de rocas",
+    "topic": "Geoquímica de rocas",
+    "file": "library/geoquimica-de-rocas-eea2.jpg",
+    "type": "image/jpeg",
+    "size": 1346505,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Mapeo, geométrico, minería",
+    "topic": "Mapeo, geométrico, minería",
+    "file": "library/mapeo-geometrico-mineria-0aac.jpg",
+    "type": "image/jpeg",
+    "size": 1247361,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Métodos geofísicos",
+    "topic": "Métodos geofísicos",
+    "file": "library/metodos-geofisicos-3d9c.jpg",
+    "type": "image/jpeg",
+    "size": 1327568,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Métodos sísmico",
+    "topic": "Métodos sísmico",
+    "file": "library/metodos-sismico-6f4e.jpg",
+    "type": "image/jpeg",
+    "size": 1367276,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Modelaamiento de cuerpos mineralizados",
+    "topic": "Modelaamiento de cuerpos mineralizados",
+    "file": "library/modelaamiento-de-cuerpos-mineralizados-731c.jpg",
+    "type": "image/jpeg",
+    "size": 1413352,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Modelo de depósitos minerales",
+    "topic": "Modelo de depósitos minerales",
+    "file": "library/modelo-de-depositos-minerales-8a9e.jpg",
+    "type": "image/jpeg",
+    "size": 1167309,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Open Pit",
+    "topic": "Open Pit",
+    "file": "library/open-pit-8097.jpg",
+    "type": "image/jpeg",
+    "size": 1094337,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Pliegues",
+    "topic": "Pliegues",
+    "file": "library/pliegues-dff9.jpg",
+    "type": "image/jpeg",
+    "size": 1222688,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Regla de la mano derecha",
+    "topic": "Regla de la mano derecha",
+    "file": "library/regla-de-la-mano-derecha-dea6.jpg",
+    "type": "image/jpeg",
+    "size": 1294895,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Rumbo y buzamiento",
+    "topic": "Rumbo y buzamiento",
+    "file": "library/rumbo-y-buzamiento-bcfd.jpg",
+    "type": "image/jpeg",
+    "size": 1215519,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Sistema de clasificación geo mecánica",
+    "topic": "Sistema de clasificación geo mecánica",
+    "file": "library/sistema-de-clasificacion-geo-mecanica-5206.jpg",
+    "type": "image/jpeg",
+    "size": 1463950,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Sistema de pórfido cupriferos",
+    "topic": "Sistema de pórfido cupriferos",
+    "file": "library/sistema-de-porfido-cupriferos-54f3.jpg",
+    "type": "image/jpeg",
+    "size": 1200249,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Sistema GSI",
+    "topic": "Sistema GSI",
+    "file": "library/sistema-gsi-0ff6.jpg",
+    "type": "image/jpeg",
+    "size": 1353084,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Sistemas epitermales",
+    "topic": "Sistemas epitermales",
+    "file": "library/sistemas-epitermales-a7b8.jpg",
+    "type": "image/jpeg",
+    "size": 1238943,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Stock Work",
+    "topic": "Stock Work",
+    "file": "library/stock-work-af58.jpg",
+    "type": "image/jpeg",
+    "size": 1397337,
+    "date": "2026-12-11"
   }
 ]
