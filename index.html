@@ -358,6 +358,35 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 .sv-stage { transform-box: fill-box; transform-origin: 0 50%; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+/* Feed de noticias mineras */
+.nf{background:var(--tile-dark);padding:24px 0;overflow:hidden;position:relative;border-top:1px solid rgba(240,163,28,.2);border-bottom:1px solid rgba(240,163,28,.2)}
+.nf .wrap{margin-bottom:14px}
+.nf-head{display:flex;align-items:center;gap:10px}
+.nf-head h3{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.nf-dot{width:8px;height:8px;border-radius:50%;background:#2ecc40;animation:nf-pulse 2s infinite}
+@keyframes nf-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nf-scroll{position:relative;overflow:hidden}
+.nf-track{display:flex;gap:16px;width:max-content;animation:nf-marquee 60s linear infinite}
+.nf-track:hover{animation-play-state:paused}
+@keyframes nf-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.nf-card{flex:none;width:320px;display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:16px;background:rgba(243,241,237,.06);border:1px solid rgba(243,241,237,.08);transition:background .2s;text-decoration:none;color:var(--on-dark)}
+.nf-card:hover{background:rgba(243,241,237,.12)}
+.nf-src{display:flex;align-items:center;gap:8px}
+.nf-badge{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:980px}
+.nf-badge.cochilco{background:#1a5276;color:#aed6f1}
+.nf-badge.sernageomin{background:#196f3d;color:#a9dfbf}
+.nf-badge.reporteminero{background:#6c3483;color:#d2b4de}
+.nf-badge.minmineria{background:#935116;color:#f0d9b5}
+.nf-badge.guiaminera{background:#1e8449;color:#a9dfbf}
+.nf-badge.nuevamineria{background:#2471a3;color:#aed6f1}
+.nf-badge.other{background:#4a4640;color:var(--on-dark-muted)}
+.nf-date{font-family:var(--font-mono);font-size:11px;color:var(--on-dark-muted);margin-left:auto}
+.nf-title{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--on-dark);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nf-link{font-size:13px;color:var(--amber);margin-top:auto}
+.nf-link::after{content:" \2192"}
+.nf-empty{text-align:center;padding:24px;color:var(--on-dark-muted);font-size:15px}
+@media(max-width:640px){.nf-card{width:280px}.nf{padding:18px 0}}
 </style>
 
 <div class="draft"><b>Bosquejo</b> · Las aplicaciones, cifras y textos son de ejemplo. Los reemplazamos con los tuyos.</div>
@@ -401,6 +430,21 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       </ul>
     </nav>
   </header>
+
+  <section class="nf" id="noticias" aria-label="Noticias mineras">
+    <div class="wrap">
+      <div class="nf-head">
+        <div class="nf-dot"></div>
+        <h3>Noticias Mineras Chile</h3>
+      </div>
+    </div>
+    <div class="nf-scroll">
+      <div class="nf-track" id="nf-track">
+        <div class="nf-empty">Cargando noticias...</div>
+      </div>
+    </div>
+  </section>
+
 
   <section class="mn" id="mineria" aria-label="El ciclo minero">
     <div class="mn-pin">
@@ -1512,5 +1556,44 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 })();
 </script>
 
+
+<script>
+/* Feed de noticias mineras — lee de la DB del artefacto */
+(async function(){
+  var track = document.getElementById('nf-track');
+  if(!track) return;
+  try {
+    var db = await claude.use('db');
+    if(!db){ track.innerHTML='<div class="nf-empty">Noticias no disponibles</div>'; return; }
+    var snap = await db.collection('news').orderBy('date','desc').limit(20).get();
+    var items = [];
+    snap.forEach(function(d){ items.push(Object.assign({id:d.id}, d.data())); });
+    if(!items.length){ track.innerHTML='<div class="nf-empty">Sin noticias recientes</div>'; return; }
+    function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function badge(s){
+      var l=(s||'').toLowerCase();
+      if(l.indexOf('cochilco')>=0) return 'cochilco';
+      if(l.indexOf('sernageomin')>=0) return 'sernageomin';
+      if(l.indexOf('reporte')>=0) return 'reporteminero';
+      if(l.indexOf('ministerio')>=0) return 'minmineria';
+      if(l.indexOf('guia')>=0||l.indexOf('guía')>=0) return 'guiaminera';
+      if(l.indexOf('nueva')>=0) return 'nuevamineria';
+      return 'other';
+    }
+    var html = items.map(function(n){
+      var d = n.date ? new Date(n.date).toLocaleDateString('es-CL',{day:'numeric',month:'short'}) : '';
+      return '<a class="nf-card" href="'+esc(n.url||'#')+'" target="_blank" rel="noopener">'
+        +'<div class="nf-src"><span class="nf-badge '+badge(n.source)+'">'+esc(n.source)+'</span><span class="nf-date">'+esc(d)+'</span></div>'
+        +'<p class="nf-title">'+esc(n.title)+'</p>'
+        +'<span class="nf-link">Leer más</span></a>';
+    }).join('');
+    track.innerHTML = html + html;
+    var dur = Math.max(30, items.length * 3);
+    track.style.animationDuration = dur + 's';
+  } catch(e) {
+    track.innerHTML='<div class="nf-empty">Noticias no disponibles</div>';
+  }
+})();
+</script>
 
 </body></html>
