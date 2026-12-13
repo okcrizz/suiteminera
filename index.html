@@ -392,6 +392,9 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 .nf-badge.guiaminera{background:#1e8449;color:#a9dfbf}
 .nf-badge.nuevamineria{background:#2471a3;color:#aed6f1}
 .nf-badge.other{background:#4a4640;color:var(--on-dark-muted)}
+.nf-badge.googlenews{background:#4285f4;color:#fff}
+.nf-badge.minelinea{background:#2c3e50;color:#ecf0f1}
+.nf-badge.mindesarrollo{background:#8e44ad;color:#d2b4de}
 .nf-date{font-family:var(--font-mono);font-size:11px;color:var(--on-dark-muted);margin-left:auto}
 .nf-title{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--on-dark);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nf-link{font-size:13px;color:var(--amber);margin-top:auto}
@@ -1618,28 +1621,26 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 </script>
 
 <script>
-/* Feed de noticias mineras — lee de la DB del artefacto */
+/* Feed de noticias mineras — dual: DB (artefacto) + RSS (GitHub Pages) */
 (async function(){
   var track = document.getElementById('nf-track');
   if(!track) return;
-  try {
-    var db = await claude.use('db');
-    if(!db){ track.innerHTML='<div class="nf-empty">Noticias no disponibles</div>'; return; }
-    var snap = await db.collection('news').orderBy('date','desc').limit(20).get();
-    var items = [];
-    snap.forEach(function(d){ items.push(Object.assign({id:d.id}, d.data())); });
+  function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function badge(s){
+    var l=(s||'').toLowerCase();
+    if(l.indexOf('cochilco')>=0) return 'cochilco';
+    if(l.indexOf('sernageomin')>=0) return 'sernageomin';
+    if(l.indexOf('reporte')>=0) return 'reporteminero';
+    if(l.indexOf('ministerio')>=0) return 'minmineria';
+    if(l.indexOf('guia')>=0||l.indexOf('guía')>=0) return 'guiaminera';
+    if(l.indexOf('nueva')>=0) return 'nuevamineria';
+    if(l.indexOf('google')>=0) return 'googlenews';
+    if(l.indexOf('línea')>=0||l.indexOf('linea')>=0) return 'minelinea';
+    if(l.indexOf('desarrollo')>=0) return 'mindesarrollo';
+    return 'other';
+  }
+  function render(items){
     if(!items.length){ track.innerHTML='<div class="nf-empty">Sin noticias recientes</div>'; return; }
-    function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function badge(s){
-      var l=(s||'').toLowerCase();
-      if(l.indexOf('cochilco')>=0) return 'cochilco';
-      if(l.indexOf('sernageomin')>=0) return 'sernageomin';
-      if(l.indexOf('reporte')>=0) return 'reporteminero';
-      if(l.indexOf('ministerio')>=0) return 'minmineria';
-      if(l.indexOf('guia')>=0||l.indexOf('guía')>=0) return 'guiaminera';
-      if(l.indexOf('nueva')>=0) return 'nuevamineria';
-      return 'other';
-    }
     var html = items.map(function(n){
       var d = n.date ? new Date(n.date).toLocaleDateString('es-CL',{day:'numeric',month:'short'}) : '';
       return '<a class="nf-card" href="'+esc(n.url||'#')+'" target="_blank" rel="noopener">'
@@ -1648,9 +1649,41 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
         +'<span class="nf-link">Leer más</span></a>';
     }).join('');
     track.innerHTML = html + html;
-    var dur = Math.max(30, items.length * 3);
-    track.style.animationDuration = dur + 's';
-  } catch(e) {
+    track.style.animationDuration = Math.max(30, items.length * 3) + 's';
+  }
+  /* 1) Intentar DB del artefacto */
+  try {
+    var db = await claude.use('db');
+    if(db){
+      var snap = await db.collection('news').orderBy('date','desc').limit(20).get();
+      var dbItems = [];
+      snap.forEach(function(d){ dbItems.push(Object.assign({id:d.id}, d.data())); });
+      if(dbItems.length){ render(dbItems); return; }
+    }
+  } catch(e){ /* no estamos en artefacto — seguir con RSS */ }
+  /* 2) Fallback: RSS vía rss2json.com (funciona en GitHub Pages) */
+  var feeds = [
+    {url:'https://news.google.com/rss/search?q=miner%C3%ADa+chile+cobre&hl=es-419&gl=CL&ceid=CL:es-419', src:'Google News'},
+    {url:'https://www.mineriaenlinea.com/feed/', src:'Minería en Línea'},
+    {url:'https://www.mineriaydesarrollo.com/rss', src:'Minería y Desarrollo'}
+  ];
+  var proxy = 'https://api.rss2json.com/v1/api.json?rss_url=';
+  try {
+    var results = await Promise.allSettled(feeds.map(function(f){
+      return fetch(proxy + encodeURIComponent(f.url))
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if(j.status !== 'ok') return [];
+          return (j.items||[]).map(function(it){
+            return {title:it.title, url:it.link, date:it.pubDate, source:f.src};
+          });
+        });
+    }));
+    var all = [];
+    results.forEach(function(r){ if(r.status==='fulfilled') all = all.concat(r.value); });
+    all.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+    render(all.slice(0, 20));
+  } catch(e2){
     track.innerHTML='<div class="nf-empty">Noticias no disponibles</div>';
   }
 })();
