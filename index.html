@@ -882,7 +882,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
         var e = h('div', 'lib-empty');
         var t = h('strong'), s = document.createElement('span');
         if (S.error) { t.textContent = 'No se pudo abrir la biblioteca.'; s.textContent = S.error; }
-        else if (!S.db) { t.textContent = 'La biblioteca no está disponible en esta vista.'; s.textContent = 'Abre la página con tu cuenta para ver el material.'; }
+        else if (!S.db && !S.static) { t.textContent = 'La biblioteca no está disponible en esta vista.'; s.textContent = 'Abre la página con tu cuenta para ver el material.'; }
         else if (!S.loaded) { t.textContent = 'Cargando la biblioteca…'; }
         else if (!S.docs.length) {
           t.textContent = 'Todavía no hay material.';
@@ -910,15 +910,17 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       relayout();
     }
 
+    function blobUrl(id) { return S.static ? id : '/_blob/' + id; }
+
     function card(d) {
-      var a = h('article', 'doc'), href = '/_blob/' + d.asset, k = kind(d.contentType);
+      var a = h('article', 'doc'), href = blobUrl(d.asset), k = kind(d.contentType);
       var th = h('a', 'thumb');
       th.href = href; th.target = '_blank'; th.rel = 'noopener';
       th.setAttribute('aria-label', 'Abrir ' + (d.title || 'archivo'));
       if (k === 'img') { var im = h('img'); im.loading = 'lazy'; im.alt = ''; im.src = href; th.appendChild(im); }
       else if (k === 'video') { var v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.src = href + '#t=0.5'; th.appendChild(v); }
       else if (k === 'pdf' && d.cover) {
-        var cvr = h('img'); cvr.loading = 'lazy'; cvr.alt = ''; cvr.src = '/_blob/' + d.cover; th.appendChild(cvr);
+        var cvr = h('img'); cvr.loading = 'lazy'; cvr.alt = ''; cvr.src = blobUrl(d.cover); th.appendChild(cvr);
         th.appendChild(h('span', 'badge', 'PDF' + (d.pages ? ' · ' + d.pages + (d.pages === 1 ? ' pág.' : ' págs.') : '')));
       }
       else th.appendChild(h('span', 'kind', k === 'pdf' ? 'PDF' : 'TXT'));
@@ -999,7 +1001,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
     function showTip(d, el) {
       if (!tip) { tip = h('div', 'tip'); tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
       tip.textContent = '';
-      var cov = h('div', 'cov'), pic = d.cover ? '/_blob/' + d.cover : (kind(d.contentType) === 'img' ? '/_blob/' + d.asset : '');
+      var cov = h('div', 'cov'), pic = d.cover ? blobUrl(d.cover) : (kind(d.contentType) === 'img' ? blobUrl(d.asset) : '');
       cov.style.setProperty('--bk', colorOf(d));
       if (pic) { var im = h('img'); im.alt = ''; im.src = pic; cov.appendChild(im); }
       else cov.appendChild(h('b', '', d.title || d.name || 'Sin título'));
@@ -1023,7 +1025,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 
     function bookEl(d, s, flat) {
       var wrap = h('div', 'bk' + (flat ? ' flat' : '')), a = h('a', 'book v' + s.v);
-      a.href = '/_blob/' + d.asset; a.target = '_blank'; a.rel = 'noopener';
+      a.href = blobUrl(d.asset); a.target = '_blank'; a.rel = 'noopener';
       a.style.setProperty('--bk', colorOf(d));
       a.style.setProperty('--br', s.br);
       a.style.setProperty('--sx', (10 + (s.n >>> 3) % 80) + '%');
@@ -1161,11 +1163,11 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
           var d = list[i];
           S.mmsg = 'Preparando ' + (i + 1) + ' de ' + list.length + ': ' + (d.title || d.name); updMbar();
           try {
-            var r = await fetch('/_blob/' + d.asset); if (!r.ok) throw new Error('x');
+            var r = await fetch(blobUrl(d.asset)); if (!r.ok) throw new Error('x');
             var b = await r.blob(), ct = d.contentType || b.type;
             if (ct === 'image/png' && b.size > 2 * 1048576) { b = await canvasBlob(await toCanvas(b, 2400), 0.86); ct = 'image/jpeg'; }
             var base = slugOf(d.title || d.name) + '-' + String(d.asset).slice(0, 4), fname = 'library/' + base + '.' + (EXT[ct] || 'bin'), cover = '';
-            if (d.cover) { var rc = await fetch('/_blob/' + d.cover); if (rc.ok) { var cb = await rc.blob(); zip.file('library/' + base + '.cover.jpg', cb); cover = 'library/' + base + '.cover.jpg'; bytes += cb.size; } }
+            if (d.cover) { var rc = await fetch(blobUrl(d.cover)); if (rc.ok) { var cb = await rc.blob(); zip.file('library/' + base + '.cover.jpg', cb); cover = 'library/' + base + '.cover.jpg'; bytes += cb.size; } }
             zip.file(fname, b); bytes += b.size;
             var en = { title: d.title || d.name, topic: d.topic || 'Otros', file: fname, type: ct, size: b.size, date: new Date(d.createdAt || Date.now()).toISOString().slice(0, 10) };
             if (cover) en.cover = cover;
@@ -1332,7 +1334,21 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
 
     (async function init() {
       var c = window.claude;
-      if (!c || !c.use) { render(); return; }
+      if (!c || !c.use) {
+        try {
+          var r = await fetch('library/library.json');
+          if (r.ok) {
+            var entries = await r.json();
+            S.static = true;
+            S.docs = entries.map(function(e) {
+              return { id: e.file, title: e.title, topic: e.topic, asset: e.file, cover: e.cover || '', contentType: e.type, size: e.size, createdAt: Date.parse(e.date) || 0, name: (e.file || '').split('/').pop(), pages: e.pages || 0 };
+            });
+            S.loaded = true;
+            refreshTopics(); render();
+          } else { render(); }
+        } catch(e) { render(); }
+        return;
+      }
       var user = null, canEdit = false;
       try { user = await c.use('user'); S.db = await c.use('db'); } catch (e) {}
       try { canEdit = user ? await user.canEdit() : false; } catch (e) {}
@@ -1661,28 +1677,16 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
       if(dbItems.length){ render(dbItems); return; }
     }
   } catch(e){ /* no estamos en artefacto — seguir con RSS */ }
-  /* 2) Fallback: RSS vía rss2json.com (funciona en GitHub Pages) */
-  var feeds = [
-    {url:'https://news.google.com/rss/search?q=miner%C3%ADa+chile+cobre&hl=es-419&gl=CL&ceid=CL:es-419', src:'Google News'},
-    {url:'https://www.mineriaenlinea.com/feed/', src:'Minería en Línea'},
-    {url:'https://www.mineriaydesarrollo.com/rss', src:'Minería y Desarrollo'}
-  ];
-  var proxy = 'https://api.rss2json.com/v1/api.json?rss_url=';
+  /* 2) Fallback: cargar desde news.json (funciona en GitHub Pages) */
   try {
-    var results = await Promise.allSettled(feeds.map(function(f){
-      return fetch(proxy + encodeURIComponent(f.url))
-        .then(function(r){ return r.json(); })
-        .then(function(j){
-          if(j.status !== 'ok') return [];
-          return (j.items||[]).map(function(it){
-            return {title:it.title, url:it.link, date:it.pubDate, source:f.src};
-          });
-        });
-    }));
-    var all = [];
-    results.forEach(function(r){ if(r.status==='fulfilled') all = all.concat(r.value); });
-    all.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
-    render(all.slice(0, 20));
+    var r = await fetch('news.json');
+    if (r.ok) {
+      var items = await r.json();
+      items.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+      render(items.slice(0, 20));
+    } else {
+      track.innerHTML='<div class="nf-empty">Noticias no disponibles</div>';
+    }
   } catch(e2){
     track.innerHTML='<div class="nf-empty">Noticias no disponibles</div>';
   }
