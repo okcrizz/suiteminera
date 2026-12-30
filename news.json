@@ -1,107 +1,226 @@
 [
   {
-    "id": "24h-ministro-mas-comite-los-bronces",
-    "title": "Ministro Mas tras comité de expertos por Los Bronces: \"Hoy no es tiempo de excusas\"",
-    "source": "24 Horas",
-    "url": "https://www.24horas.cl/actualidad/nacional/ministro-mas-tras-comite-de-expertos-por-los-bronces-hoy-no-es-tiempo-excusas",
-    "date": "2026-12-22"
-  },
-  {
-    "id": "nm-vertimientos-los-bronces-crisis",
-    "title": "Vertimientos persistentes en Los Bronces: crisis pone a prueba coordinación institucional",
+    "id": "nueva-mineri-enaex-avanza-en-mineria-sostenible-con-x-booster-eco2-y-nuev",
+    "title": "Enaex avanza en minería sostenible con X-BOOSTER ECO₂ y nuevas soluciones para reducir emisiones",
     "source": "Nueva Minería",
-    "url": "https://www.nuevamineria.com/revista/vertimientos-en-los-bronces-persisten-pese-a-paralizacion-de-faenas-y-gobierno-exige-soluciones-a-anglo-american/",
-    "date": "2026-12-21"
+    "url": "https://www.nuevamineria.com/revista/enaex-avanza-en-mineria-sostenible-con-nuevas-soluciones-para-reducir-emisiones/",
+    "date": "2026-12-30"
   },
   {
-    "id": "rumbo-codelco-andina-losbronces-27mt",
-    "title": "Codelco proyecta 2,7 millones de toneladas adicionales de cobre con plan conjunto Andina-Los Bronces",
-    "source": "Rumbo Minero",
-    "url": "https://www.rumbominero.com/chile/codelco-proyecta-27-millones-de-toneladas-adicionales-de-cobre/",
-    "date": "2026-12-20"
+    "id": "guia-minera-enami-y-agrumin-acuerdan-establecer-encuentros-mensuales-par",
+    "title": "ENAMI y AGRUMIN acuerdan establecer encuentros mensuales para abordar los desafíos de la pequeña minería",
+    "source": "Guía Minera",
+    "url": "https://www.guiaminera.cl/enami-y-agrumin-acuerdan-establecer-encuentros-mensuales-para-abordar-los-desafios-de-la-pequena-mineria/",
+    "date": "2026-12-30"
   },
   {
-    "id": "nm-agenda-manufactura-cobre",
-    "title": "Lanzan Agenda para el fortalecimiento de la industria nacional de manufactura de cobre en Chile",
+    "id": "guia-minera-enaex-marca-un-hito-mundial-en-mineria-sostenible-al-impleme",
+    "title": "Enaex marca un hito mundial en minería sostenible al implementar su portafolio completo ECO₂ en Radomiro Tomic",
+    "source": "Guía Minera",
+    "url": "https://www.guiaminera.cl/enaex-marca-un-hito-mundial-en-mineria-sostenible-al-implementar-su-portafolio-completo-eco%e2%82%82-en-radomiro-tomic/",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "guia-minera-mineria-en-chile-de-la-gestion-del-riesgo-a-la-eficacia-real",
+    "title": "Minería en Chile: de la gestión del riesgo a la eficacia real de los controles",
+    "source": "Guía Minera",
+    "url": "https://www.guiaminera.cl/mineria-en-chile-de-la-gestion-del-riesgo-a-la-eficacia-real-de-los-controles/",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "guia-minera-consuelo-raby-asume-la-presidencia-interina-de-enap-tras-sal",
+    "title": "Consuelo Raby asume la presidencia interina de Enap tras salida de Cristián Muga por incompatibilidad",
+    "source": "Guía Minera",
+    "url": "https://www.guiaminera.cl/consuelo-raby-asume-la-presidencia-interina-de-enap-tras-salida-de-cristian-muga-por-incompatibilidad/",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "el-salto-mineros-subcontratados-se-enfrentan-al-gobierno-ultraderechi",
+    "title": "Mineros subcontratados se enfrentan al Gobierno ultraderechista y a la privatización en Chile",
+    "source": "El Salto",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNb1kwMlVNbFNPNjB5NGZvZ3ZWX3B5M3dfODlrTnRBbjEzeFFWMlRDM2tLRUc0NWxaSEJHWVFZSjZIZl9aM2ltN0lFN0NXSm1XZTdPS2dnRUFfUmtKeVlyVlFRRWhhRTlmUmJLbTRPS0c2clhXdnpoT3hjblNJSEVtUWRnSWxOM3ZVNW1kNmE1c0FZWXBjVnBfbEoySFhfUDM0Z19Ga0NvOFZ4ZDgzWC1kV0VsdWh0TXNtUHppbDE5WkNyUUR3SW5fbkRB?oc=5",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "opinion-coop-mina-los-bronces-por-que-codelco-esta-en-silencio-columna-de",
+    "title": "Mina Los Bronces: ¿Por qué Codelco está en silencio? - Columna de - Patricio Herman Pacheco - Opinión",
+    "source": "Opinión - Cooperativa",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMWlyOUFkOHZYUmE1RWNUcWhPdFQzaVYxbGc1Vm80eXBKclZCZE1FODBtczN0ZENILXFBc3J6Sk5CeTd0dVY3VU94bG5pSVRHUDZmN3dWZVlVOTBOYm9ZOF9XVlhlOGpUcDJzdG9VY2NFMHFJMVlSZy1RenFlbHFvZGZzTGVfcTNwWERCNzhMMkpic2diN1h2TWhhMXFST0dLNjF3R25nM2d3djVKQWxPTUJENW13VVExMXU4REZHTFpKaGll?oc=5",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "de-mar-a-cor-estudiantes-de-educacion-superior-conocieron-en-terreno-los-",
+    "title": "Estudiantes de educación superior conocieron en terreno los procesos de Codelco División El Teniente",
+    "source": "De Mar a Cordillera TV",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQY1ZZRXJzOTliSnF4SnpXb0pLQWJhZnhwUUdaNlpGdTF5dnM5OEh3UG93S3R2eFFEMEhnQzctLWFULTJoLW9OM2U5WGw2OGh6VDJTaW5HN2g5cmtrbkVnc0g4d09wRU14c2NLbVk3Y2RZTFR3LTBkRnFsNGdOQ2xjS0lUQWlPdVpzMkktU3gxVEZDT2xfX0l5VnlIOW1vZGRaM0hKQWpfM0hSdXZ6U2o0enNZMDhBRHJUdEpRVDRSRDZnRVFTcVpDTUFreV9vSXBoMHExZTdkaUhDUQ?oc=5",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "mineria-chil-gelum-resources-identifica-tres-posibles-objetivos-de-porfid",
+    "title": "Gelum Resources identifica tres posibles objetivos de pórfido en proyecto ubicado en la Región de Atacama",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/gelum-resources-identifica-tres-posibles-objetivos-de-porfido-en-proyecto-ubicado-en-la-region-de-atacama/",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "mineria-chil-proyecto-la-coipa-y-puren-kinross-finaliza-proceso-de-consul",
+    "title": "Proyecto La Coipa y Purén: Kinross finaliza proceso de Consulta Indígena",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/proyecto-la-coipa-y-puren-kinross-finaliza-proceso-de-consulta-indigena/",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "mineria-chil-anglo-american-descarta-nuevos-eventos-de-descargas",
+    "title": "Anglo American descarta nuevos eventos de descargas",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/anglo-american-descarta-nuevos-eventos-de-descargas/",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "mineria-chil-anuncian-plan-de-monitoreo-y-recuperacion-ambiental-para-la-",
+    "title": "Anuncian Plan de Monitoreo y Recuperación Ambiental para la cuenca Mapocho-Maipo tras derrames de Los Bronces",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/anuncian-plan-de-monitoreo-y-recuperacion-ambiental-para-la-cuenca-mapocho-maipo-tras-derrames-de-los-bronces/",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "mineria-chil-seguridad-laboral-como-pasar-de-registrar-accidentes-a-antic",
+    "title": "Seguridad laboral: Cómo pasar de registrar accidentes a anticipar los riesgos con datos",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/seguridad-laboral-como-pasar-de-registrar-accidentes-a-anticipar-los-riesgos-con-datos/",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "nueva-mineri-pacto-global-chile-revoca-reconocimiento-a-anglo-american-y-",
+    "title": "Pacto Global Chile revoca reconocimiento a Anglo American y suspende su participación en la red",
     "source": "Nueva Minería",
-    "url": "https://www.nuevamineria.com/revista/ministra-s-chahuan-encabezo-lanzamiento-de-agenda-para-el-fortalecimiento-de-la-industria-nacional-de-manufactura-de-cobre/",
-    "date": "2026-12-19"
+    "url": "https://www.nuevamineria.com/revista/180400-2/",
+    "date": "2026-12-29"
   },
   {
-    "id": "sernageomin-plazo-los-bronces-dic22",
-    "title": "Sernageomin da plazo hasta el 22 de diciembre a Anglo American para cumplir medidas críticas en Los Bronces",
-    "source": "Sernageomin",
-    "url": "https://www.sernageomin.cl/con-equipos-permanentes-en-los-bronces-ministerio-de-mineria-y-sernageomin-dan-plazo-hasta-el-22-de-diciembre-para-cumplir-medidas/",
-    "date": "2026-12-19"
+    "id": "nueva-mineri-los-bronces-gobierno-constata-avances-en-obras-de-mitigacion",
+    "title": "Los Bronces: Gobierno constata avances en obras de mitigación y refuerza monitoreo del tranque Pérez Caldera",
+    "source": "Nueva Minería",
+    "url": "https://www.nuevamineria.com/revista/los-bronces-gobierno-constata-avances-en-obras-de-mitigacion-y-refuerza-monitoreo-del-tranque-perez-caldera/",
+    "date": "2026-12-29"
   },
   {
-    "id": "sernageomin-prevencion-deshielos-invierno-dic2026",
-    "title": "Ministerio de Minería convoca a empresas y gremios para reforzar seguridad ante deshielos y próximo invierno altiplánico",
-    "source": "Sernageomin",
-    "url": "https://www.sernageomin.cl/ministerio-de-mineria-convoca-a-empresas-y-gremios-del-sector-para-reforzar-seguridad-y-coordinar-acciones-preventivas-ante-deshielos-y-proximo-invierno-altiplanico/",
-    "date": "2026-12-15"
+    "id": "nueva-mineri-andres-roccatagliata-es-designado-nuevo-presidente-del-direc",
+    "title": "Andrés Roccatagliata es designado nuevo presidente del directorio de Enap",
+    "source": "Nueva Minería",
+    "url": "https://www.nuevamineria.com/revista/andres-roccatagliata-es-designado-nuevo-presidente-del-directorio-de-enap/",
+    "date": "2026-12-29"
   },
   {
-    "id": "sernageomin-digitalizacion-tramites-mineros",
-    "title": "Sernageomin y Poder Judicial avanzan en la digitalización de trámites mineros",
-    "source": "Sernageomin",
-    "url": "https://www.sernageomin.cl/sernageomin-y-poder-judicial-avanzan-en-la-digitalizacion-de-tramites-mineros/",
-    "date": "2026-12-10"
+    "id": "portal-miner-plan-ambiental-busca-determinar-efectos-de-los-derrames-de-l",
+    "title": "Plan ambiental busca determinar efectos de los derrames de Los Bronces en la cuenca Mapocho-Maipo",
+    "source": "Portal Minero",
+    "url": "https://www.portalminero.com/plan-ambiental-busca-determinar-efectos-de-los-derrames-de-los-bronces-en-la-cuenca-mapocho-maipo",
+    "date": "2026-12-29"
   },
   {
-    "id": "sernageomin-campana-seguridad-minera-2026",
-    "title": "Sernageomin lanza Campaña de Seguridad Minera 2026",
-    "source": "Sernageomin",
-    "url": "https://www.sernageomin.cl/campana-seguridad-minera-2026/",
-    "date": "2026-12-07"
-  },
-  {
-    "id": "mundominero-chile-menor-produccion-dos-decadas",
-    "title": "Minería chilena: alerta por su menor producción de cobre en dos décadas",
-    "source": "Mundo Minero",
-    "url": "https://mundominero.com.ec/mineria-chilena-menor-produccion-cobre-2026/",
-    "date": "2026-12-05"
-  },
-  {
-    "id": "redimin-chile-700kt-cobre-litio-2026",
-    "title": "Chile sumará 700 mil toneladas de cobre y 50 mil de hidróxido de litio hacia 2026",
-    "source": "REDIMIN",
-    "url": "https://www.redimin.cl/chile-sumara-700-mil-toneladas-de-cobre-y-50-mil-de-hidroxido-de-litio-hacia-2026",
-    "date": "2026-11-25"
-  },
-  {
-    "id": "infomineria-nevadas-anglo-american-produccion-q3",
-    "title": "Las nevadas en Chile frenan la producción de cobre de Anglo American, que mantiene su proyección para 2026",
-    "source": "InfoMinería",
-    "url": "https://infomineria.cl/las-nevadas-en-chile-frenan-la-produccion-de-cobre-de-anglo-american-que-mantiene-su-proyeccion-para-2026/",
-    "date": "2026-11-20"
-  },
-  {
-    "id": "cochilco-cartera-inversiones-111149m-2026",
-    "title": "Cartera de inversión minera alcanza US$111.149 millones, el mayor monto en 13 años",
-    "source": "Cochilco",
-    "url": "https://www.cochilco.cl/web/cartera-de-inversion-minera-alcanza-us111-149-millones-el-mayor-monto-en-13-anos/",
-    "date": "2026-11-19"
-  },
-  {
-    "id": "cochilco-cartera-proyectos-2026-2035",
-    "title": "Informe Cartera de Proyectos Mineros en Chile, periodo 2026-2035",
-    "source": "Cochilco",
-    "url": "https://www.cochilco.cl/web/informe-cartera-de-proyectos-minero-en-chile-periodo-2026-2035/",
-    "date": "2026-11-19"
-  },
-  {
-    "id": "cochilco-tendencias-cobre-q3-2026-2027",
-    "title": "Informe de Tendencias del Mercado del Cobre: Proyecciones 2026 y 2027 (Tercer trimestre)",
-    "source": "Cochilco",
-    "url": "https://www.cochilco.cl/web/informe-de-tendencias-del-mercado-del-cobre-proyecciones-2026-y-2027-tercer-trimestre/",
-    "date": "2026-11-15"
-  },
-  {
-    "id": "biobio-cochilco-cobre-618-libra-2026",
-    "title": "Cochilco vuelve a elevar proyección de precio del cobre a US$6,18/lb para 2026 por limitada oferta minera",
+    "id": "biobiochile-mineria-chilena-en-alerta-cierra-2026-con-la-peor-produccion",
+    "title": "Minería chilena en alerta: cierra 2026 con la peor producción de cobre en más de dos décadas",
     "source": "BioBioChile",
-    "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/10/30/cochilco-vuelve-a-elevar-su-proyeccion-del-cobre-para-2026-ante-presiones-por-limitada-oferta-minera.shtml",
-    "date": "2026-10-30"
+    "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPLWhmbWw5X0c4aEd2YTdQQUNQUUlFcjRtbVMwbHV2alZmNFhqazhKWTZyS3VyMzJVQlhySEFSNXQ0LVJERkZrVzJyN09vYVJFaUYwQTNiZHpMOGZ4SmM1VGRYSDJKSE9YbTltRXNBbEtsalBQVTZfLVE3TXYzMU1MT1JRSG5EVXhRYUtMang4blExbU9mcEphNWEzbGtNUk1QSXB4a2dsLWxaU1ZIdnc1alFfYW5FRFJrb2h4bEFpVkQ2NjRNbDBGS18wTGF0NVFaVlpKVWMwcXZGTTRkUjkxd3ZxRHRUT1NuY09kUHJtRDdQZV9CcndQZWtBMG93SnJBdW9qMQ?oc=5",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "bloomberg-li-agua-contaminada-en-chile-expone-los-riesgos-ambientales-de-",
+    "title": "Agua contaminada en Chile expone los riesgos ambientales de la minería del cobre",
+    "source": "Bloomberg Línea",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVjF5YWRBRWFuQjNQcEdiMlBUZEVmSm5VSWVkNXdmWXlfaFU5UjJlaVRYV05IUzRzWEo2a3d2WFh0dHJ2cjRheDM3U2pDYy10cHBlci1TcHJPcWY3NExXU0xnREpNTlctYzhicE0zTExVYi0yVGNCQm9xZFY0Snhua1NjcDMxNnZVU1kzZWgwMS1YSjJyM3o5clFrVnhDQTRrWEItejhfZ01UQ3NVRHVhLWpZOU1ZcE9iWmNLR1BDdzJCTXBWSVZLaGxQcXDSAeABQVVfeXFMTXB6MGctMktkek8xSW85UlQ1dWxYNFk3b1NXSDZlMnYyRUdtMmN2Tk0wNkt2N0s3cnZ1VnFZTEZaNElJQUpwSXlRbzFzN3JZc2tzb0dlR2gtbDdYWWpIeDg3RTlKZ3htLU9CUGVWNEVkZEx1ajZiR1BQZHpzYlRKSGttQzBTVmdfYy1EdGNrWF9Na2NERDBvYWoydDlpRlNJTC00Nm10VzZ6NEdWeDZZWHlzcDRtdzdwbFh6MmlERFduOTVzcGNkSndrSlN0czhWNGM5emdBSXVJYVN1NVAxR1Q?oc=5",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "chile-pais-m-robos-y-caida-de-produccion-marcan-el-ano-del-cobre-en-chile",
+    "title": "Robos y caída de producción marcan el año del cobre en Chile",
+    "source": "Chile País Minero",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZzRtLTNFRUZYN3N4Z2tjT1VpTWxtRTVKWFBsT2JPV0FabEVsMWlLMDFlcUsyUWstb2ROVXpaaVlMMGVhQVc0TXpPZmFRVDJ6Sjk1SmxHN2VpMXh1TXBsTXZkTEVOTWs4RDFsbnB0ZXUyVXdna0xoU2poQU1MampLSERRZTdWWjIycDFKODBaS1dNRVU?oc=5",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "portal-miner-ministro-mas-detalla-medidas-de-fiscalizacion-y-exige-a-angl",
+    "title": "Ministro Mas detalla medidas de fiscalización y exige a Anglo American responder por emergencia en Los Bronces",
+    "source": "Portal Minero",
+    "url": "https://www.portalminero.com/ministro-mas-detalla-medidas-de-fiscalizacion-y-exige-a-anglo-american-responder-por-emergencia-en-los-bronces",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "portal-miner-conexion-kimal-lo-aguirre-cierra-financiamiento-por-us-2-081",
+    "title": "Conexión Kimal-Lo Aguirre cierra financiamiento por US$2.081 millones para su proyecto de transmisión eléctrica",
+    "source": "Portal Minero",
+    "url": "https://www.portalminero.com/conexion-kimal-lo-aguirre-cierra-financiamiento-por-us2081-millones-para-su-proyecto-de-transmision-electrica",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "bnamericas-chile-anglo-american-prepara-ayuda-urgente-mientras-mina-de-",
+    "title": "Chile: Anglo American prepara ayuda urgente mientras mina de cobre Los Bronces sigue paralizada",
+    "source": "BNamericas",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQY19Edm15V2Z4OG1YZlNjTUZWZGVMZ0Y4dEx4cWtqX0J3ajU4MGxlS1ZqeVNvd0tjNjBSeEJFa3dXTHdpS3d0LVM1NTlzLTYwWmswQ3dLaksyazlpSWpNTURxajdLb3AwODhfVm5FdnhyNzhMdndsdC1OZVB5a2FIemtDQnpOU1pQMlRyM0t2aWNuNlRFWkxnRHMwVlNFV3ZrVE5NNlFZM3R3WFBWR0gyY1FkS25LcC10QXZNZ3RYUTR4M1dnM0RYelM1QnMyMlJh?oc=5",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "el-mostrador-a-dos-bandas-vicepresidente-de-codelco-integra-el-directorio",
+    "title": "A dos bandas: vicepresidente de Codelco integra el directorio de Anglo American Sur",
+    "source": "El Mostrador",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdDN4dHZPYXB4QWNhX0xWbHV3eFlzR0p1eHhaMHlRZDVYY3lsQXZ5SF9VdmhyQURTUUc4Z1hyWWZvWDdNdE9QZVBaYm96c0w4clBBanF3RU95MkJ3X3NiMHhJUnZVZ3JUR0FhdUtHbkEwWHNLQmFPd2RWUzFWWU1JOThTb0pmVGVKZVRWc3QwLVdka09pYlg5dmkwdFN1dWxsUk1VSnpITW5TdEJCc3FWOEhDTmNvNDlMbkhTVG1MME5zeVJ1QW1BQU5HcG0tRTZVbS1F?oc=5",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "revista-digi-anglo-american-y-ministerio-de-mineria-definiran-como-entreg",
+    "title": "Anglo American y Ministerio de Minería definirán cómo entregar ayuda urgente por los vertimientos de Los Bronces",
+    "source": "Revista Digital Minera REDIMIN",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbnZmMjU0azFaSUJNMTlqSVpfUXl4Sk9wYkVLakppbXdkVFI3UVZyUFZqX3ZielE1X2dyaHhlbjR3Q094YXlRV0FsMGRWWXRSV2thTFVuX05aM1ZMNVl6LVFQRzhjU1ZCU0RQOTRqaDVLemlaZUdBYTdQQ3hySlZESWIwdUZQRXpucGt5a0NRejhQaGMzcDJFemxCRWwzSUxLRElNY0Rfd0ZyZ01HVVZobUdqOFBPV2pJalAxYjZn?oc=5",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "consejo-mine-programa-agua-rural-apr",
+    "title": "Programa Agua Rural (APR)",
+    "source": "Consejo Minero",
+    "url": "https://consejominero.cl/plataforma-social/programa-agua-rural-apr/",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "revista-nuev-los-bronces-industria-minera-aporta-expertos-y-equipos-mient",
+    "title": "Los Bronces: industria minera aporta expertos y equipos mientras Gobierno busca extender la paralización",
+    "source": "Revista Nueva Minería",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcnFoNGFhbUltS0ZJaGVrWWlYWmpKZGZCeTAwQnlJSEtBRDFPRGZfWnR5YXdNRklUWm1VX2I1TmZkb2ZqOTVKUDBDYlE0WU1FRlhLbUZsVEtyeUtERmdwa01ZNk1JLU85MDVwYUJWWnFBbzhlcmVuMXFEVngxaTQ3OGY4NDI0Q1cwZGdHdlRheFZaaE1MMGhBTDhwelZEbE1mVHhXM0phVVZrQUhuQnFmMk01YW0zN0J5dWRZZjI4R0ZiYi1BaXNXNjhfWWlUTi0tbXcxNXYtUXQ?oc=5",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "universidad--rectores-de-la-u-de-chile-y-la-uc-se-reunen-con-el-ministro-",
+    "title": "Rectores de la U. de Chile y la UC se reúnen con el ministro Mas y ofrecen ayuda ante crisis ambiental",
+    "source": "Universidad de Chile",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdEZ0eFNxbGVKMGwyelAxSmFjV015M05iQjA5b3NJdXRfaDN4YXJMeTd6d3hKbkM4UF9LeFJTNmx6TGFFeDRNOWZNNnBGYzNWbThFSEVRcXl3Nzgwa3NJVGNEeHhQZzN1Nm0weDM0UWtHQktvb0ZSWG5tZEFjWGVDRTRKbHRjd0F1M2JqQ242eDI0czNfV2tJVXFXXzRkd25pbTRTaThHeDNNWGNxS2RSdzRHWGlIU1dWbjF4QjB3cDVzYW96SlNHNHdB?oc=5",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "cochilco-informe-del-mercado-internacional-del-cobre-semana-del-21-al",
+    "title": "Informe del Mercado Internacional del Cobre, semana del 21 al 24  de diciembre de 2026",
+    "source": "Cochilco",
+    "url": "https://www.cochilco.cl/web/informe-del-mercado-internacional-del-cobre-semana-del-21-al-24-de-diciembre-de-2026/",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "sernageomin-sernageomin-dispone-clausura-temporal-de-la-funcion-producti",
+    "title": "Sernageomin dispone clausura temporal de la función productiva de Los Bronces tras incumplimientos de Anglo American",
+    "source": "Sernageomin",
+    "url": "https://www.sernageomin.cl/sernageomin-dispone-clausura-temporal-de-la-funcion-productiva-de-los-bronces-tras-incumplimientos-de-anglo-american/",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "consejo-mine-declaracion-publica-del-consejo-minero",
+    "title": "Declaración pública del Consejo Minero",
+    "source": "Consejo Minero",
+    "url": "https://consejominero.cl/prensa/declaracion-publica-del-consejo-minero/",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "sernageomin-los-bronces-ministro-de-mineria-encabeza-fiscalizacion-en-te",
+    "title": "Los Bronces: ministro de Minería encabeza fiscalización en terreno y anuncia creación de comité de expertos",
+    "source": "Sernageomin",
+    "url": "https://www.sernageomin.cl/los-bronces-ministro-de-mineria-encabeza-fiscalizacion-en-terreno-y-anuncia-creacion-de-comite-de-expertos/",
+    "date": "2026-12-20"
   }
 ]
