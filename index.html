@@ -81,6 +81,10 @@ h1 { font-size: clamp(44px, 9vw, 92px); line-height: 1.04; font-weight: 700; let
 .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 980px; font-size: 17px; background: var(--accent); color: #fff; transition: background .2s; }
 .btn:hover { background: var(--accent-strong); }
+.gp { display: inline-block; margin-top: 20px; line-height: 0; }
+.gp img { height: 62px; width: auto; margin-left: -10px; }
+.gp-note { margin-top: 6px; font-size: 14px; opacity: .75; }
+.gp-note a { text-decoration: underline; }
 .link { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; color: var(--accent); }
 .link::after { content: "›"; margin-left: 5px; font-size: 1.15em; transition: transform .2s; }
 .link:hover::after { transform: translateX(3px); }
@@ -671,6 +675,8 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
               <li>Al final, entrega el equipo y genera el reporte. Queda el historial y el respaldo de datos.</li>
             </ul>
             <div class="tags"><span class="tag">10 partes</span><span class="tag">Combustible</span><span class="tag">AdBlue</span></div>
+            <a class="gp" href="https://play.google.com/apps/testing/cl.reporteequipo.app" target="_blank" rel="noopener"><img src="media/google-play-badge.png" alt="Disponible en Google Play (versión de prueba)"></a>
+            <p class="gp-note">Versión de prueba: primero únete al <a href="https://groups.google.com/g/okcrizz-testers" target="_blank" rel="noopener">grupo de testers</a> y luego descárgala.</p>
           </div>
         </article>
 
@@ -696,6 +702,7 @@ footer .legal { padding-top: 16px; display: flex; justify-content: space-between
               <li>Activa la alarma de ingreso a la hora que quieras y revisa si el teléfono permite alarmas exactas, notificaciones y batería sin restricciones.</li>
             </ul>
             <div class="tags"><span class="tag">4×3</span><span class="tag">7×7</span><span class="tag">10×10</span><span class="tag">14×14</span></div>
+            <a class="gp" href="https://play.google.com/store/apps/details?id=com.okcrizz.calturno" target="_blank" rel="noopener"><img src="media/google-play-badge.png" alt="Disponible en Google Play"></a>
           </div>
         </article>
 
