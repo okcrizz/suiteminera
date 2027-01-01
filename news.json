@@ -1,5 +1,40 @@
 [
   {
+    "id": "mineria-chil-bhp-obtiene-historica-aprobacion-para-extender-vida-util-de-",
+    "title": "BHP obtiene histórica aprobación para extender vida útil de Minera Escondida",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/bhp-obtiene-historica-aprobacion-para-extender-vida-util-de-minera-escondida/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "mineria-chil-eeuu-aplicara-arancel-de-15-a-las-importaciones-de-cobre-ref",
+    "title": "EEUU aplicará arancel de 15% a las importaciones de cobre refinado desde enero de 2027",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/eeuu-aplicara-arancel-de-15-a-las-importaciones-de-cobre-refinado-desde-enero-de-2027/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "nueva-mineri-los-bronces-eleva-a-30-las-medidas-de-mitigacion-y-alcanza-u",
+    "title": "Los Bronces eleva a 30 las medidas de mitigación y alcanza un 60% de avance en su ejecución",
+    "source": "Nueva Minería",
+    "url": "https://www.nuevamineria.com/revista/los-bronces-eleva-a-30-las-medidas-de-mitigacion-y-alcanza-un-60-de-avance-en-su-ejecucion/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "nueva-mineri-produccion-de-cobre-en-chile-registro-tres-meses-consecutivo",
+    "title": "Producción de cobre en Chile registró tres meses consecutivos de crecimiento, aunque mantiene balance negativo",
+    "source": "Nueva Minería",
+    "url": "https://www.nuevamineria.com/revista/produccion-de-cobre-en-chile-registro-tres-meses-consecutivos-de-crecimiento-aunque-mantiene-balance-negativo/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "nueva-mineri-emergencias-en-el-mapocho-y-rio-blanco-las-tres-barreras-que",
+    "title": "Emergencias en el Mapocho y río Blanco: las tres barreras que pueden prevenir vertimientos de aguas mineras",
+    "source": "Nueva Minería",
+    "url": "https://www.nuevamineria.com/revista/emergencias-en-el-mapocho-y-rio-blanco-las-tres-barreras-que-pueden-prevenir-vertimientos-de-aguas-mineras/",
+    "date": "2026-12-31"
+  },
+  {
     "id": "guia-minera-anglo-american-designa-a-rene-aguilar-como-vicepresidente-de",
     "title": "Anglo American designa a René Aguilar como vicepresidente de Recuperación Ambiental y Social tras derrames en Los Bronces",
     "source": "Guía Minera",
@@ -7,24 +42,66 @@
     "date": "2026-12-31"
   },
   {
-    "id": "guia-minera-por-primera-vez-en-su-historia-una-gerente-general-asume-la-",
-    "title": "Por primera vez en su historia, una gerente general asume la conducción de Codelco División Ventanas",
+    "id": "guia-minera-produccion-chilena-de-cobre-encadena-tres-meses-al-alza-y-mo",
+    "title": "Producción chilena de cobre encadena tres meses al alza y modera su retroceso anual en un cierre de año marcado por altos precios",
     "source": "Guía Minera",
-    "url": "https://www.guiaminera.cl/por-primera-vez-en-su-historia-una-gerente-general-asume-la-conduccion-de-codelco-division-ventanas/",
+    "url": "https://www.guiaminera.cl/produccion-chilena-de-cobre-encadena-tres-meses-al-alza-y-modera-su-retroceso-anual-en-un-cierre-de-ano-marcado-por-altos-precios/",
     "date": "2026-12-31"
   },
   {
-    "id": "bnamericas-titulares-del-dia-cuanto-durara-la-racha-de-m-a-en-la-mineri",
-    "title": "Titulares del día: ¿Cuánto durará la racha de M&A en la minería?",
+    "id": "cochilco-informe-del-mercado-internacional-del-cobre-semana-del-28-al",
+    "title": "Informe del Mercado Internacional del Cobre, semana del 28 al 31 de diciembre de 2026",
+    "source": "Cochilco",
+    "url": "https://www.cochilco.cl/web/informe-del-mercado-internacional-del-cobre-semana-del-28-al-31-de-diciembre-de-2026/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "cochilco-informe-bimestral-del-mercado-del-litio-octubre-noviembre-20",
+    "title": "Informe Bimestral del Mercado del Litio: Octubre-Noviembre 2026",
+    "source": "Cochilco",
+    "url": "https://www.cochilco.cl/web/informe-bimestral-del-mercado-del-litio-octubre-noviembre-2026/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "bnamericas-argentina-sumara-us-20-300-millones-en-cobre-casi-el-doble-q",
+    "title": "Argentina sumará US$20.300 millones en cobre, casi el doble que Chile",
     "source": "BNamericas",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcmUxZXo0S2Z6ZEgwVVR6NWNoV0lndXdORnUzbi1LTEF4NE1BUnBTOTYwUVQxOEJCbHBpRnR1TXRWcWNSajlfbU9uRjFkRGVuNm0xbnVhUnZCZEp0ZEtPSmg3SDRzMURkMzF0WFBjdEF2TFE0dnQ5aGlaejlaaTB0RzJxcTBURU1XTXE0TUlTeHZXLS02Z2NGdTd6NzVMRG9n?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMW9CNzJSUkpuenNGaWZzVmRrY1VTZURSVUU1UW04ZklhdlkwejhSQzJKNmNiRzJTcThVSFZKZmJnV3p3aXdLeUY2eVVpZWI2ek5JYjZkZG1rd2c3aEhoNEZ0NHYyMDJZdk1EZUlFcnIyeGV6Z2xYcVZOR3drcWVUdVVoNmMwdGFvaVg3T2xIN0czOXpua29mQ2RSdHRCTGxxUUw0U19lWHM?oc=5",
     "date": "2026-12-31"
   },
   {
-    "id": "mineria-desa-trump-impone-aranceles-al-cobre-y-abre-un-nuevo-escenario-pa",
-    "title": "Trump impone aranceles al cobre y abre un nuevo escenario para los proyectos mineros en San Juan",
-    "source": "Minería & Desarrollo",
-    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPWjN0UUgySWtOXzMzQzVnVkVNbF9QN3dwWGlhb3NkLTZpM3dxSkRKM3RzY1pQU3hJMnA2MnZNWVlsbTRMc0tCd2dkdTEwUEVDZ2JDZTY2WjFFNm9iLWZzLU1BWDVZNjRfMGJMbXd2WEdLQkY3Uk15Mm9fTEU4Ym9RVW5DMFNITENvR3VfUmtBVWhuYWR1ODhrMlNOc0RWRlEzYUl1RW9kSTRlRXdITVltRXRudDVaNmVTS0w3WmpSZVZ2emJuclVCVXE3ZV9BUkxQeHEyU3h0VDliNEw2dVlOMHpaUEpTRnpuTDVrOW9n0gHzAUFVX3lxTE9ldFFueG9zU3ROd3VteEhDSGNZUmo4c09iLTFDVmFfY1l1dXA3b0RPRExVQldIUkFYMGpwWlBnMEVrRzZ3dG5pcUM3T2Q1Si1mYXgxbGMxa0d4cDVENV9qbU1lb1ZjMU9FZHBJM3dxRUh5NmVxM05QOHlibVFnTy1xV3k5U29RczBESjZNQjJicndvYW04dUlralNfaXo3amhxUGFSMURWSWlfWVpjWDlJbzVfbmdLNV9neFdpeTVkVG9lMXVJZVJyaXNtUlBDdjN5dnN0OXgxa0ZvRnBFY1MwOHRnYTZlOWJhSFZjWTUzNHUwbw?oc=5",
+    "id": "el-pais-el-gobierno-de-kast-por-los-aranceles-de-trump-al-cobre-no-c",
+    "title": "El Gobierno de Kast por los aranceles de Trump al cobre: “No contribuye al desarrollo del comercio internacional”",
+    "source": "EL PAÍS",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcUNaZ2c2dnNqd3V6dGtYaEhtaFpMeHZVYWVBUHVHVjYxOGpBVVE2NWpuTzJCem9KNVg3S1d3WFBKTjNGTC13aV93aXlvbWxXNjFVX1ZMSkowOE81RWhtSlRmN3JNWFhqX3p6eVBGNWt4LW9tMTVWQ1RZaVAzTS1qMHQ0NVJsbkxoUWhFN01zZjF6UjFXUDJRQ0I2akViZkZmX28xTUVfUHJKWmIwNm8xalU0YnpsVmp1NlhxdkNEMURCc2lWWFF1Y3Bib1d0Vm11SkZyX1RILTZqTHhicTRfSHF3R1Vod9IB-gFBVV95cUxQQ0l5SkJwZnNCS2g0aGh4T3lDc25wMXhoYVMxc0lydlI0QkZvR2Z5RzJNMk5teGdYVzFVaW1zT1c5UUI4QVdySjNxTzdjb3BiQVY3LXFmMEpHSmQ4U3MxM2Z3dHYzVkIyYjVBcndRRUdWZWpVRUVrdmpNSWlwMWpjMHFZN0FwMVBXeDRTejRUTDhZaUdqSGtyU0pTdGJ3a1hOMll2TlA2Z2dPWVY0T1hyR3JYZld6OHFOYUVlc0hsVy1BdHZ1ZGo4eDctY1JkVzVONlZabGRRdDFTR1NFQk9oYVp1NWFBXy1fZ3VfZHgwTFdlWHhzSDhfT1ln?oc=5",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "canal-9-bio--arancel-de-trump-eleva-el-precio-del-cobre-y-presiona-a-la-m",
+    "title": "Arancel de Trump eleva el precio del cobre y presiona a la minería chilena",
+    "source": "Canal 9 Bío Bío Televisión",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRjd4VDdwZ2p1ZWNHQV9ydTRFeGktUFVLbGdPMDdHdG51bGtMeG9XR1hlVnF1ejZZNFgzU3pGcHZTT056NDduQkU2YlNKRW9jY3VrZ3dGcDVNS0lsZVl3dU9Xc1lMUHN1MjVHeUxpblgtOFBRa3dtUGxpWV9kSllZMm1mbGVOZHJPdnVIa2NERHRYcXozX2QxM1RrRHBvM0haa04wQ3JiNjV3RlFhVEFhZHF5WE1PQnJ3X3l4WXJlNU8zSGR4M2c1WWE4ZEpzOVlvSnpLVjN2czVYZw?oc=5",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "biobiochile-ciberataque-a-plataforma-externa-de-codelco-pone-en-riesgo-d",
+    "title": "Ciberataque a plataforma externa de Codelco pone en riesgo datos de más de 80 mil trabajadores",
+    "source": "BioBioChile",
+    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQajJZVXNfTzlGUmJRaXhWUFF2QzNFZ3p2SGNHVjE2ellZVHh0amUya0FTMVpJeFozdXUwNjFOcDFxeFpCWmxVaFg2Z2xZbk43RjdSeGFUNVI1cjc5Z1JTbWhDVmJwV0drSFRWMzJmanhEWmhRZUp0bmxiOFladHBmWlJfNUUtWXZGMGlxU3BqeUtybkpFOHdNTWdaNXBuTk5SVUd3YjFEOWJtVUJyclBTZVd5NHpVTldaU24zaVFrZTRSSkI4RFBxTVZzeU1PNy1oUi1YelFDNUF0NHJEWkhIMmcwaDJEZUM5N1NGTU9pZVFlUkxN?oc=5",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "adn-radio-codelco-confirma-ciberataque-a-plataforma-que-gestiona-datos",
+    "title": "Codelco confirma ciberataque a plataforma que gestiona datos de los trabajadores",
+    "source": "ADN Radio",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOOUctelZ2aThlMFhfVnlQaHFMbm9iazBySWJqUVUtMFNtSi1CN0JxSHJjTVlIaVlSSWR3VEVqSmU3MHNMYmtFbDhwZXU1eHphMi1MR0VnMGRFWlVQV0Y4dWlUVGRpUU1IUWQ5b2s5VUV3WktVWFpzdkhLMjBLN0w4MWpfM19XMWdzYUpZUHVXbjh4ZTY3OGFKUVlmc2FRNHRGdFU1UjAwYWh3c3pwTTlJMDc2dFg3OFnSAcsBQVVfeXFMUDU2cTJBeWI5SmVzb2ZXREw2RDdST19uckR5bkllQ05QN2dCb0RIbzJkODZQWTk0aHFydUp6eFk0Y1hHeVgwSXIxbWFycHFTd2NoNzItd09vNmQ0TlJQSDlmMVA1bklkbFlXODVHM1N1WENlcmhSeU9TRjFmaC1GMUtlc1ZCdjN0TEh3UF80UnkwWUNGNnpyc0dqZ1YyR0c1cTU3a2E2OU9mbVJGdjh3TjJIa3ZhdWxxMzVzRVNJemxhbXhkM1BMeWRxVEE?oc=5",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "24horas-codelco-confirma-ciberataque-a-plataforma-sucal",
+    "title": "Codelco confirma ciberataque a plataforma SUCAL",
+    "source": "24Horas",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdTV1Y3RCMTVmNlZrOVM0OGNJZksyZHlGbWhoU2M3empZVmhzbVRGZEJ6NndySVRRV0JmdFd0QVNmanNWd3BzaHoyeEpwbXkxdTVKLV9HSzY4ZldjOG4tQWVtM3ZJRUk0dUxtZ09pZGVkLURMSWVZdjNvTkVTSDB5S3ZiSFdUZ9IBiwFBVV95cUxNeE5WaTBCTDg2RnY4T3hVUzdzd2p0X1lzWERkNmJxcHpVTzRWSXpUd1lsZGxHN2tNcTdlYi1NN3FDTHFPRG5aVm02MnhYZGMwc0puWFVmV0xsVWdlSHFaS2Y2Umo0ZkwxdkY0UkVwbGo4dE1LUWZmb01CQUkxd1RhZkU1V3h2UHJ6UE9F?oc=5",
     "date": "2026-12-31"
   },
   {
@@ -35,62 +112,6 @@
     "date": "2026-12-31"
   },
   {
-    "id": "mineria-chil-sma-inicia-procedimiento-sancionatorio-contra-minera-por-fal",
-    "title": "SMA inicia procedimiento sancionatorio contra minera por fallas en protección de fauna silvestre",
-    "source": "Minería Chilena",
-    "url": "https://www.mch.cl/sma-inicia-procedimiento-sancionatorio-contra-minera-por-fallas-en-proteccion-de-fauna-silvestre/",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "nueva-mineri-codelco-registra-caida-de-21-en-su-produccion-de-cobre-duran",
-    "title": "Codelco registra caída de 21% en su producción de cobre durante noviembre y compromete meta anual",
-    "source": "Nueva Minería",
-    "url": "https://www.nuevamineria.com/revista/codelco-registra-caida-de-21-en-su-produccion-de-cobre-durante-noviembre-y-compromete-meta-anual/",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "nueva-mineri-escondida-obtiene-aprobacion-ambiental-para-construir-nueva-",
-    "title": "Escondida obtiene aprobación ambiental para construir nueva concentradora",
-    "source": "Nueva Minería",
-    "url": "https://www.nuevamineria.com/revista/escondida-obtiene-aprobacion-ambiental-para-construir-nueva-concentradora/",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "nueva-mineri-el-desafio-de-electrificar-la-demanda",
-    "title": "El desafío de electrificar la demanda",
-    "source": "Nueva Minería",
-    "url": "https://www.nuevamineria.com/revista/el-desafio-de-electrificar-la-demanda/",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "infobae-chile-cierra-2026-con-su-peor-produccion-de-cobre-en-23-anos",
-    "title": "Chile cierra 2026 con su peor producción de cobre en 23 años",
-    "source": "Infobae",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPaUdFbERTa09kX0VTNkszWEcwUURXSHBHOU0yTDFfS2I5UnBzX2oxaE5mR1RYa3JkbUFZbmtsbDNiNG8zLTVlZGVwSjBobG5aVWNJNW42Unpadm9xdUxlLTU5VXNZS3F5aUZMc3RfN0tSd3cwbVJjX3dBOG5BMmFPT3JHZ0xOWTlBR0lMT2s3QjZNNHlhcmttU3k3RHd1ODdONF85TjEyTF9zYU5jY0V4WjNMcUVjamxRd1pz0gHWAUFVX3lxTE9kSFMtSHlIeURiSUVkQmsycW81LURmaEtUWG9ZSDd3V3RLYWZQZV9ibHFIY190ZVBwNjk5T1M3N0FuQk9lZ0tzeE5LZUdXSFRXQ2gxc1FhY0gtdDNORGxULVFIYXByLVRRVVpVY2lva2p0NkI1ZDdPSk9hTWpnU2xBTldoUGNQODRUNlJaUkhWWE42c3VBdmpEVkdMU0VPV21EM0FmRWlBRzZYRVFiOVM0UTVKeXVOc3pPaUdvQS1NOXRfdms0Z3JBWTc0alBSQU51VUJSNnc?oc=5",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "universidad--mina-los-bronces-porque-codelco-esta-en-silencio",
-    "title": "Mina Los Bronces: ¿porqué Codelco está en silencio?",
-    "source": "Universidad de Chile",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONHpCcnVWd2M2M1pDLU1CQXpHMm11M3RxM0FSSFRjV3IxMGlEV2REY0RMS0p5NFM5dEpTaDcySVc3Y0JrWl8zcDJIOXdkWnhzcHR0eXJtNHctclRxSjRmYUFUbllsN0Q1VzUwVldIdDhQTzJnQW1NeDVHU1g1Q2xFeGlaMXA3NnRMRkZQMQ?oc=5",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "bloomberg-li-produccion-de-cobre-de-codelco-cae-21-y-exige-acelerar-el-ri",
-    "title": "Producción de cobre de Codelco cae 21% y exige acelerar el ritmo en diciembre para cumplir su meta",
-    "source": "Bloomberg Línea",
-    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPbVRwc0tscUpidXNIZDdZVTQzLUhsZEFDQzFOWThCYnFQUTI2X3J4QmF6Njctd1dnUERhMVhscVFEUUZ5bUJoVEJqb1hqQWRpakhpNW5vWVdDeUlJVVFjZFFkRG5OMnR5c3FqSE5yQlA5R1A4SWsyNlpKNmFkVXZaYjRtV19Pbnp4UkxOeWJPY0tDbndNSTB6Vi1zaG5BWGZtdjN3OHZWLTIwWlpVbXFxTmc4WWdlYlRLekFTWG9sdGNFdGsxTmliYWVxSERCdzJQYzZqaEVneGx5Y1lqSjh0d2s2QdIB9wFBVV95cUxQZzZBa1N1djdDR2ZleHJSV0lSRDkxTzBxRGNMRE1wNHMyQ1NwZmhfbXItUk1NNWdHZFdwUzlqY1BtbHJpdEJSQTdFMEhxV2dFZVFnNEJKNmZma3JIYjVzN2NxUm9iSkEwRlZWbG94UElpaDlpRHJWaUdFSnE4cXNrcGw4OFdpZ283LXFhaERLVHdGVHFscmw2OC13bTdseWFKa1E4bDNZUHpZcW13bU1SSFh5MHlhUFpsNXQ4MVZFdnZrMnZLdTREWFMyUXVTNThSN0VuOXhwOXdhQWpRNjhybnI5UnNuUHlEdXFhMDdoQVVKOVAzaWdR?oc=5",
-    "date": "2026-12-30"
-  },
-  {
-    "id": "nueva-mineri-anglo-american-dispone-fondo-de-us-100-millones-para-afectad",
-    "title": "Anglo American dispone fondo de US$100 millones para afectados por emergencia de Los Bronces",
-    "source": "Nueva Minería",
-    "url": "https://www.nuevamineria.com/revista/anglo-american-dispone-fondo-de-us100-millones-para-afectados-por-emergencia-de-los-bronces/",
-    "date": "2026-12-30"
-  },
-  {
     "id": "cochilco-produccion-chilena-de-cobre-suma-tercera-alza-mensual-consec",
     "title": "Producción chilena de cobre suma tercera alza mensual consecutiva en noviembre",
     "source": "Cochilco",
@@ -98,39 +119,32 @@
     "date": "2026-12-30"
   },
   {
-    "id": "portal-miner-plan-ambiental-busca-determinar-efectos-de-los-derrames-de-l",
-    "title": "Plan ambiental busca determinar efectos de los derrames de Los Bronces en la cuenca Mapocho-Maipo",
+    "id": "portal-miner-coordinador-electrico-implementara-medidas-preventivas-ante-",
+    "title": "Coordinador Eléctrico implementará medidas preventivas ante nuevos desafíos operacionales",
     "source": "Portal Minero",
-    "url": "https://www.portalminero.com/plan-ambiental-busca-determinar-efectos-de-los-derrames-de-los-bronces-en-la-cuenca-mapocho-maipo",
-    "date": "2026-12-29"
+    "url": "https://www.portalminero.com/coordinador-electrico-implementara-medidas-preventivas-ante-nuevos-desafios-operacionales",
+    "date": "2026-12-30"
   },
   {
-    "id": "portal-miner-lundin-mining-reorganiza-su-estructura-ejecutiva-y-anuncia-t",
-    "title": "Lundin Mining reorganiza su estructura ejecutiva y anuncia tres nombramientos a partir de enero de 2027",
+    "id": "portal-miner-grenergy-ingresa-a-evaluacion-ambiental-proyecto-fotovoltaic",
+    "title": "Grenergy ingresa a evaluación ambiental proyecto fotovoltaico y de almacenamiento por US$227 millones en Vallenar",
     "source": "Portal Minero",
-    "url": "https://www.portalminero.com/lundin-mining-reorganiza-su-estructura-ejecutiva-y-anuncia-tres-nombramientos-a-partir-de-enero-de-2027",
-    "date": "2026-12-29"
+    "url": "https://www.portalminero.com/grenergy-ingresa-a-evaluacion-ambiental-proyecto-fotovoltaico-y-de-almacenamiento-por-us227-millones-en-vallenar",
+    "date": "2026-12-30"
   },
   {
-    "id": "revista-digi-anglo-american-y-ministerio-de-mineria-definiran-como-entreg",
-    "title": "Anglo American y Ministerio de Minería definirán cómo entregar ayuda urgente por los vertimientos de Los Bronces",
+    "id": "consejo-mine-programa-agua-rural-apr",
+    "title": "Programa Agua Rural (APR)",
+    "source": "Consejo Minero",
+    "url": "https://consejominero.cl/plataforma-social/programa-agua-rural-apr/",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "revista-digi-los-bronces-anglo-american-y-ministerio-de-mineria-acuerdan-",
+    "title": "Los Bronces: Anglo American y Ministerio de Minería acuerdan formar equipo para definir compensaciones",
     "source": "Revista Digital Minera REDIMIN",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbnZmMjU0azFaSUJNMTlqSVpfUXl4Sk9wYkVLakppbXdkVFI3UVZyUFZqX3ZielE1X2dyaHhlbjR3Q094YXlRV0FsMGRWWXRSV2thTFVuX05aM1ZMNVl6LVFQRzhjU1ZCU0RQOTRqaDVLemlaZUdBYTdQQ3hySlZESWIwdUZQRXpucGt5a0NRejhQaGMzcDJFemxCRWwzSUxLRElNY0Rfd0ZyZ01HVVZobUdqOFBPV2pJalAxYjZn?oc=5",
-    "date": "2026-12-28"
-  },
-  {
-    "id": "universidad--rectores-de-la-u-de-chile-y-la-uc-se-reunen-con-el-ministro-",
-    "title": "Rectores de la U. de Chile y la UC se reúnen con el ministro Mas y ofrecen ayuda ante crisis ambiental",
-    "source": "Universidad de Chile",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdEZ0eFNxbGVKMGwyelAxSmFjV015M05iQjA5b3NJdXRfaDN4YXJMeTd6d3hKbkM4UF9LeFJTNmx6TGFFeDRNOWZNNnBGYzNWbThFSEVRcXl3Nzgwa3NJVGNEeHhQZzN1Nm0weDM0UWtHQktvb0ZSWG5tZEFjWGVDRTRKbHRjd0F1M2JqQ242eDI0czNfV2tJVXFXXzRkd25pbTRTaThHeDNNWGNxS2RSdzRHWGlIU1dWbjF4QjB3cDVzYW96SlNHNHdB?oc=5",
-    "date": "2026-12-25"
-  },
-  {
-    "id": "cochilco-informe-del-mercado-internacional-del-cobre-semana-del-21-al",
-    "title": "Informe del Mercado Internacional del Cobre, semana del 21 al 24  de diciembre de 2026",
-    "source": "Cochilco",
-    "url": "https://www.cochilco.cl/web/informe-del-mercado-internacional-del-cobre-semana-del-21-al-24-de-diciembre-de-2026/",
-    "date": "2026-12-24"
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNURPVjliOG5NZ3dURE9mbGZMcU1aamNzQ2cycDdweEFlclpvZUlOSncwekpPLVdEd0JmR0NWZnF4LTFLbVZMa3hEWVkxQ2FvS0tHTlRreEJTbHRoLUNKSVo2SlVvelBfUXFIS3hGeUQyTmNKT19EbF9XeVJoWGtZUXQ3R0dRbWdhb0FoTHRjd3FfME5KR0JQSGhNaFVXdE1ibTZNMTRwMkVjQUV6SXY4?oc=5",
+    "date": "2026-12-26"
   },
   {
     "id": "sernageomin-sernageomin-dispone-clausura-temporal-de-la-funcion-producti",
