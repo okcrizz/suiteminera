@@ -1,5 +1,40 @@
 [
   {
+    "id": "ex-ante-codelco-como-deberia-avanzar-su-reestructuracion-ex-ante",
+    "title": "Codelco: ¿Cómo debería avanzar su reestructuración? - Ex-ante",
+    "source": "Ex-ante",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wVGc4WGItWkx5T2FsVzhDNElaT3JuSDRnejFHTUxEc0QzZDd3cy1FSTJYTzlXcDdyUDhyZ2dxamFxaXcxU1ZsTkpEclVZbjJWMk9qMVhhUEJpbXlnNEozRUNXNERoYkNMbGJSOWpGbGRrWHNkT3c?oc=5",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "dw-com-chile-anuncia-probable-negociacion-con-ee-uu-sobre-arancel-d",
+    "title": "Chile anuncia probable negociación con EE.UU. sobre arancel del 15% al cobre",
+    "source": "DW.com",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeFpsZ2VuMHZTc00tb3FIYWVsTTJsVEY1dk5ucGhxSU5MVWE1eWt4UEh0QmdsRWliYkh1Z3VENWRHTnVVUUl1Z3ZUNm1EZmZaa0ROcDA4RjFTb1NLLWZ0OFg0d2dPc2EyYkppQklnQVdUVV83SGY2SEdSRFc1TWVDemRscXdLY1MxZ3dFbWFWSkFUMWFjMkF4MUtWMDY3WVpSM2VhSnRFTdIBpwFBVV95cUxQTzFxUFprU0tXTzlsUzh2RTBBcndfaG42ZDlMLU02djNWRTNKeERNcHNhMG9kcERvbHVBUGVzSmw4LWJaM2NSY1ZSeG5WamtFcUFFMHZlVkJZNWdDUkNGVTA4MnpVV2lkOVVzOGNsNXdjZjExQy13YWJUZ1BmRnNjY1Q5ZFBoY2hHNVltQ09uQ043dXhMajJMRWxLQzRDaDU1eGNaaG9aSQ?oc=5",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "biobiochile-codelco-firmo-acuerdo-con-palantir-antes-de-la-visita-de-pet",
+    "title": "Codelco firmó acuerdo con Palantir antes de la visita de Peter Thiel a Chile y su reunión con Kast",
+    "source": "BioBioChile",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxORFhGd2J5MFZvSlN4bWJZQXdZLVdYZC1XWmRrX3JQNnhXRlNTZDBIdUJ5a0Z5XzFudnIwdk1wdUhRNXRmM092RHBWbTRnRWUzMEVUbmlHSS1FY3d1NmZWVmlCM3gyTUZMQXJsOWZvUVA3VG9oc0MwYTd3ZkMyZXJhVnlxeW5ubVVVTGsyb244R2liaFRqalZrV2pIM2I3V0VEUElFeGdtZnFBeG5xZThmTWVSR1M2dVpCSWJtN1Z3WVFZUWhMNzdzQ19aYmRNT0NBVlFJbHdZMUhyR2szRVctS3htV2NMVlZ3WnNZVnd2Nmo5bHdMcXQ1VDJR?oc=5",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "el-mostrador-las-huellas-de-peter-thiel-en-chile-el-acuerdo-secreto-entre",
+    "title": "Las huellas de Peter Thiel en Chile: el acuerdo secreto entre Palantir y Codelco",
+    "source": "El Mostrador",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNOEFXRXNDdl9xd3ROVDhBNGxUdTdDUmNYcWQ3emg3RVFrSUVLdVRCMnI1YWNKYm9JZU9wZk4wNjlRMHNrWTMyZDd2MkJzUTNYOWlqR21wS1l1azc2Y0laUEw0OHRJblJubmhJZEpab2ZEVGR1T0o3dldCRTBCb0YyOUk4cVNHXzBnajZ0ZnBGcnBKYWNsNDFoSHJ4emIwTk9yUXpjSW5EZ0VpSXZNVHR3UDV5RkhQelZiTmFGM0VzY1M5ekViTTd0U3lzejV3Q2Z1LV9iajRBdGJtRnJ1?oc=5",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "mineria-chil-codelco-detalla-alcances-de-ciberataque",
+    "title": "Codelco detalla alcances de ciberataque",
+    "source": "Minería Chilena",
+    "url": "https://www.mch.cl/codelco-detalla-alcances-de-ciberataque/",
+    "date": "2026-12-31"
+  },
+  {
     "id": "mineria-chil-bhp-obtiene-historica-aprobacion-para-extender-vida-util-de-",
     "title": "BHP obtiene histórica aprobación para extender vida útil de Minera Escondida",
     "source": "Minería Chilena",
@@ -35,6 +70,13 @@
     "date": "2026-12-31"
   },
   {
+    "id": "nueva-mineri-el-arancel-de-trump-al-cobre-puede-costarle-a-chile-dos-deci",
+    "title": "El arancel de Trump al cobre puede costarle a Chile dos décimas del PIB",
+    "source": "Nueva Minería",
+    "url": "https://www.nuevamineria.com/revista/el-arancel-de-trump-al-cobre-puede-costarle-a-chile-dos-decimas-del-pib/",
+    "date": "2026-12-31"
+  },
+  {
     "id": "guia-minera-anglo-american-designa-a-rene-aguilar-como-vicepresidente-de",
     "title": "Anglo American designa a René Aguilar como vicepresidente de Recuperación Ambiental y Social tras derrames en Los Bronces",
     "source": "Guía Minera",
@@ -42,10 +84,17 @@
     "date": "2026-12-31"
   },
   {
-    "id": "guia-minera-produccion-chilena-de-cobre-encadena-tres-meses-al-alza-y-mo",
-    "title": "Producción chilena de cobre encadena tres meses al alza y modera su retroceso anual en un cierre de año marcado por altos precios",
+    "id": "guia-minera-tras-presion-del-ejecutivo-anglo-american-habilita-fondo-de-",
+    "title": "Tras presión del Ejecutivo, Anglo American habilita fondo de US$ 100 millones para afectados por derrame de Los Bronces",
     "source": "Guía Minera",
-    "url": "https://www.guiaminera.cl/produccion-chilena-de-cobre-encadena-tres-meses-al-alza-y-modera-su-retroceso-anual-en-un-cierre-de-ano-marcado-por-altos-precios/",
+    "url": "https://www.guiaminera.cl/tras-presion-del-ejecutivo-anglo-american-habilita-fondo-de-us-100-millones-para-afectados-por-derrame-de-los-bronces/",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "guia-minera-no-queremos-disculpas-queremos-soluciones-gobierno-endurece-",
+    "title": "“No queremos disculpas, queremos soluciones”: Gobierno endurece el tono ante Anglo American tras fiscalización en Los Bronces",
+    "source": "Guía Minera",
+    "url": "https://www.guiaminera.cl/no-queremos-disculpas-queremos-soluciones-gobierno-endurece-el-tono-ante-anglo-american-tras-fiscalizacion-en-los-bronces/",
     "date": "2026-12-31"
   },
   {
@@ -63,52 +112,17 @@
     "date": "2026-12-31"
   },
   {
-    "id": "bnamericas-argentina-sumara-us-20-300-millones-en-cobre-casi-el-doble-q",
-    "title": "Argentina sumará US$20.300 millones en cobre, casi el doble que Chile",
-    "source": "BNamericas",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMW9CNzJSUkpuenNGaWZzVmRrY1VTZURSVUU1UW04ZklhdlkwejhSQzJKNmNiRzJTcThVSFZKZmJnV3p3aXdLeUY2eVVpZWI2ek5JYjZkZG1rd2c3aEhoNEZ0NHYyMDJZdk1EZUlFcnIyeGV6Z2xYcVZOR3drcWVUdVVoNmMwdGFvaVg3T2xIN0czOXpua29mQ2RSdHRCTGxxUUw0U19lWHM?oc=5",
+    "id": "universidad--golpe-bajo-al-cobre-chileno-el-remezon-del-nuevo-arancel-de-",
+    "title": "\"Golpe bajo\" al cobre chileno: el remezón del nuevo arancel de Trump en medio de los elogios de Ergas",
+    "source": "Universidad de Chile",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeUpJUHlWYTlNZHFLMnhDLXFlWmxGcGNrQm1lbWl6VmdMTjZCUFA0RWtnMnBUYWYzUnNCNkMtenhfUmdDQXB0V3poeWlVSVh6VmNqeGlLMjhEczBIUm1rMF9SY1V2ZVRkZDhwNWRIaFRHb0pOaGJ5T1k0R0F1WTRKZ3lsZUlTakowdGlDV1Z5UERmbkJZZG1oWjdzcTJFN0RveWxZWnVHSXpYem9uSG1OVmVfMXpSYlhycXAwY1ROT0RjcmxfbnpMUF9lS1AxWk0?oc=5",
     "date": "2026-12-31"
   },
   {
-    "id": "el-pais-el-gobierno-de-kast-por-los-aranceles-de-trump-al-cobre-no-c",
-    "title": "El Gobierno de Kast por los aranceles de Trump al cobre: “No contribuye al desarrollo del comercio internacional”",
+    "id": "el-pais-contaminacion-en-el-mapocho-esta-situacion-ha-afectado-la-re",
+    "title": "Contaminación en el Mapocho: “Esta situación ha afectado la reputación y la confianza en la minería chilena”",
     "source": "EL PAÍS",
-    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcUNaZ2c2dnNqd3V6dGtYaEhtaFpMeHZVYWVBUHVHVjYxOGpBVVE2NWpuTzJCem9KNVg3S1d3WFBKTjNGTC13aV93aXlvbWxXNjFVX1ZMSkowOE81RWhtSlRmN3JNWFhqX3p6eVBGNWt4LW9tMTVWQ1RZaVAzTS1qMHQ0NVJsbkxoUWhFN01zZjF6UjFXUDJRQ0I2akViZkZmX28xTUVfUHJKWmIwNm8xalU0YnpsVmp1NlhxdkNEMURCc2lWWFF1Y3Bib1d0Vm11SkZyX1RILTZqTHhicTRfSHF3R1Vod9IB-gFBVV95cUxQQ0l5SkJwZnNCS2g0aGh4T3lDc25wMXhoYVMxc0lydlI0QkZvR2Z5RzJNMk5teGdYVzFVaW1zT1c5UUI4QVdySjNxTzdjb3BiQVY3LXFmMEpHSmQ4U3MxM2Z3dHYzVkIyYjVBcndRRUdWZWpVRUVrdmpNSWlwMWpjMHFZN0FwMVBXeDRTejRUTDhZaUdqSGtyU0pTdGJ3a1hOMll2TlA2Z2dPWVY0T1hyR3JYZld6OHFOYUVlc0hsVy1BdHZ1ZGo4eDctY1JkVzVONlZabGRRdDFTR1NFQk9oYVp1NWFBXy1fZ3VfZHgwTFdlWHhzSDhfT1ln?oc=5",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "canal-9-bio--arancel-de-trump-eleva-el-precio-del-cobre-y-presiona-a-la-m",
-    "title": "Arancel de Trump eleva el precio del cobre y presiona a la minería chilena",
-    "source": "Canal 9 Bío Bío Televisión",
-    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRjd4VDdwZ2p1ZWNHQV9ydTRFeGktUFVLbGdPMDdHdG51bGtMeG9XR1hlVnF1ejZZNFgzU3pGcHZTT056NDduQkU2YlNKRW9jY3VrZ3dGcDVNS0lsZVl3dU9Xc1lMUHN1MjVHeUxpblgtOFBRa3dtUGxpWV9kSllZMm1mbGVOZHJPdnVIa2NERHRYcXozX2QxM1RrRHBvM0haa04wQ3JiNjV3RlFhVEFhZHF5WE1PQnJ3X3l4WXJlNU8zSGR4M2c1WWE4ZEpzOVlvSnpLVjN2czVYZw?oc=5",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "biobiochile-ciberataque-a-plataforma-externa-de-codelco-pone-en-riesgo-d",
-    "title": "Ciberataque a plataforma externa de Codelco pone en riesgo datos de más de 80 mil trabajadores",
-    "source": "BioBioChile",
-    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQajJZVXNfTzlGUmJRaXhWUFF2QzNFZ3p2SGNHVjE2ellZVHh0amUya0FTMVpJeFozdXUwNjFOcDFxeFpCWmxVaFg2Z2xZbk43RjdSeGFUNVI1cjc5Z1JTbWhDVmJwV0drSFRWMzJmanhEWmhRZUp0bmxiOFladHBmWlJfNUUtWXZGMGlxU3BqeUtybkpFOHdNTWdaNXBuTk5SVUd3YjFEOWJtVUJyclBTZVd5NHpVTldaU24zaVFrZTRSSkI4RFBxTVZzeU1PNy1oUi1YelFDNUF0NHJEWkhIMmcwaDJEZUM5N1NGTU9pZVFlUkxN?oc=5",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "adn-radio-codelco-confirma-ciberataque-a-plataforma-que-gestiona-datos",
-    "title": "Codelco confirma ciberataque a plataforma que gestiona datos de los trabajadores",
-    "source": "ADN Radio",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOOUctelZ2aThlMFhfVnlQaHFMbm9iazBySWJqUVUtMFNtSi1CN0JxSHJjTVlIaVlSSWR3VEVqSmU3MHNMYmtFbDhwZXU1eHphMi1MR0VnMGRFWlVQV0Y4dWlUVGRpUU1IUWQ5b2s5VUV3WktVWFpzdkhLMjBLN0w4MWpfM19XMWdzYUpZUHVXbjh4ZTY3OGFKUVlmc2FRNHRGdFU1UjAwYWh3c3pwTTlJMDc2dFg3OFnSAcsBQVVfeXFMUDU2cTJBeWI5SmVzb2ZXREw2RDdST19uckR5bkllQ05QN2dCb0RIbzJkODZQWTk0aHFydUp6eFk0Y1hHeVgwSXIxbWFycHFTd2NoNzItd09vNmQ0TlJQSDlmMVA1bklkbFlXODVHM1N1WENlcmhSeU9TRjFmaC1GMUtlc1ZCdjN0TEh3UF80UnkwWUNGNnpyc0dqZ1YyR0c1cTU3a2E2OU9mbVJGdjh3TjJIa3ZhdWxxMzVzRVNJemxhbXhkM1BMeWRxVEE?oc=5",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "24horas-codelco-confirma-ciberataque-a-plataforma-sucal",
-    "title": "Codelco confirma ciberataque a plataforma SUCAL",
-    "source": "24Horas",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdTV1Y3RCMTVmNlZrOVM0OGNJZksyZHlGbWhoU2M3empZVmhzbVRGZEJ6NndySVRRV0JmdFd0QVNmanNWd3BzaHoyeEpwbXkxdTVKLV9HSzY4ZldjOG4tQWVtM3ZJRUk0dUxtZ09pZGVkLURMSWVZdjNvTkVTSDB5S3ZiSFdUZ9IBiwFBVV95cUxNeE5WaTBCTDg2RnY4T3hVUzdzd2p0X1lzWERkNmJxcHpVTzRWSXpUd1lsZGxHN2tNcTdlYi1NN3FDTHFPRG5aVm02MnhYZGMwc0puWFVmV0xsVWdlSHFaS2Y2Umo0ZkwxdkY0UkVwbGo4dE1LUWZmb01CQUkxd1RhZkU1V3h2UHJ6UE9F?oc=5",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "cei-noticias-ministerio-de-mineria-refuerza-prevencion-en-faenas-de-tarap",
-    "title": "Ministerio de Minería refuerza prevención en faenas de Tarapacá ante el invierno altiplánico",
-    "source": "CEI Noticias",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNLVM3NVFHb0UxVEVLakZIa1ZJYXRFZ1l4Z0RiR0FaRk5jWG12ZThTSTZodzFKbjZ0OTVkZmJBaUc0ZVJzdGRRckhlZTJqdXJUdUhQTnY2aXNhNXRsUDdDbkE4TmMyYlk3bnlDYzNfeGx3S1Rock9sS1hxX0lOdXdMRW1fVktVMlV3bktaYjdYUHE0UzdIMXp3c1RwUWhsVUlYOHFsVlgzWHU0YXNEaFlzUDZkdDhfTUk?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbW5OTkR0MVJuc2Y2a0k2Ql81eFhwbHFEVkZoYXY4a0NuNWlxaVlGU1kta243X0FzTG10Q3hBTmc2cWZmNmExc2xDT0l0aFJ6RTVBOHJTd2lNeHZRc1o0WVZrSk15cGhxNTJ1bWJQNFpFY2lCV1YtUUl5WnlVa2FEQzhmckNUWUNld1VOSk1RdmFMQS1LZUlzdGJpaExWMUZvVUx2MHVWRmhSMjZVcVo5SzJnSVNrX2JfMHNRd0MzbThYLWFac0prN05rUjRSbDQ5VHVpM3ctclREdE9hQllB0gHzAUFVX3lxTE5xZjN6Q3JyTnJ2YW1XT09WM2puSVBUNkNYRlNFUDZ1eTRIdlpBN2h5d2V4ZlkxVjdvbEJGc0xXV2hob25kNDNiMXdteEhNSEgzd3M1aldWT0dqaEZUMzVjRlFWMWZPSTRzelJwSFlxaEF5b0k4S0ttZlNTaExCcU8tckpuSnRhRFpBQm8yMWt2Njkwa1I1cWRHY0RqSEYweVU4el80RmlRSjdzZlFIWTRaS0Y3YWRkOHd5NzRyNGlZMmdZS2xhdUFEYmc0S3g3LS1VTWg5TW5KcXVCWjAxdHpKTWJETnFMUWlKNlVYbmc0VjRZSQ?oc=5",
     "date": "2026-12-31"
   },
   {
@@ -133,17 +147,24 @@
     "date": "2026-12-30"
   },
   {
-    "id": "consejo-mine-programa-agua-rural-apr",
-    "title": "Programa Agua Rural (APR)",
-    "source": "Consejo Minero",
-    "url": "https://consejominero.cl/plataforma-social/programa-agua-rural-apr/",
-    "date": "2026-12-26"
+    "id": "el-reportero-ministerio-de-mineria-refuerza-prevencion-en-faenas-de-tarap",
+    "title": "Ministerio de Minería refuerza prevención en faenas de Tarapacá ante el invierno altiplánico",
+    "source": "El Reportero de Iquique",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZ01YU3ZxUU1yUmJQRDRGenJfb1EyS19rVEYwZWxILXUxZjFFWWlCVzIwXy1RUmNOUEYxaXdSbTg1ejRrTXlTQ1lfczBDTHEzQ1dxRTFCY0pQUGwycFIwMmFZLXY3cEVUOGxPNVY5S3JweS1nV1puSkNqeW91UW5wR0RKOTQ5M2Y0aVpveUNfMFRscVpNXzY0TXhFOFl0dEg5S0djMWpub1pGYk02ZzZUM2NMb21JdHpCLWkwekpIOVZoSG53?oc=5",
+    "date": "2026-12-30"
   },
   {
     "id": "revista-digi-los-bronces-anglo-american-y-ministerio-de-mineria-acuerdan-",
     "title": "Los Bronces: Anglo American y Ministerio de Minería acuerdan formar equipo para definir compensaciones",
     "source": "Revista Digital Minera REDIMIN",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNURPVjliOG5NZ3dURE9mbGZMcU1aamNzQ2cycDdweEFlclpvZUlOSncwekpPLVdEd0JmR0NWZnF4LTFLbVZMa3hEWVkxQ2FvS0tHTlRreEJTbHRoLUNKSVo2SlVvelBfUXFIS3hGeUQyTmNKT19EbF9XeVJoWGtZUXQ3R0dRbWdhb0FoTHRjd3FfME5KR0JQSGhNaFVXdE1ibTZNMTRwMkVjQUV6SXY4?oc=5",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "revista-nuev-los-bronces-industria-minera-aporta-expertos-y-equipos-mient",
+    "title": "Los Bronces: industria minera aporta expertos y equipos mientras Gobierno busca extender la paralización",
+    "source": "Revista Nueva Minería",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcnFoNGFhbUltS0ZJaGVrWWlYWmpKZGZCeTAwQnlJSEtBRDFPRGZfWnR5YXdNRklUWm1VX2I1TmZkb2ZqOTVKUDBDYlE0WU1FRlhLbUZsVEtyeUtERmdwa01ZNk1JLU85MDVwYUJWWnFBbzhlcmVuMXFEVngxaTQ3OGY4NDI0Q1cwZGdHdlRheFZaaE1MMGhBTDhwelZEbE1mVHhXM0phVVZrQUhuQnFmMk01YW0zN0J5dWRZZjI4R0ZiYi1BaXNXNjhfWWlUTi0tbXcxNXYtUXQ?oc=5",
     "date": "2026-12-26"
   },
   {
